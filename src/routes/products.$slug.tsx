@@ -13,20 +13,6 @@ export const Route = createFileRoute('/products/$slug')({
     if (!item) throw notFound()
     return item
   },
-  head: ({ loaderData: item }) => {
-    if (!item) return {}
-    const title = item.name + ' · ' + item.tamil + ' | Vadakkuraan Foods'
-    const description =
-      item.info.name + ' from Thanjavur. ' + item.serving + ' Enquire about pack sizes, prices and delivery.'
-    return {
-      meta: [
-        { title },
-        { name: 'description', content: description },
-        { property: 'og:title', content: title },
-        { property: 'og:description', content: description },
-      ],
-    }
-  },
   component: ProductPage,
 })
 

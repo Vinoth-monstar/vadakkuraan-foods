@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { HeadContent, Outlet, Scripts, createRootRoute, Link } from '@tanstack/react-router'
-import { seoConfig, seoHead } from '@/lib/monstarx/seo'
+import { seoConfig } from '@/lib/monstarx/seo'
+import { storefrontHead } from '@/lib/storefront-seo'
 import { SiteHeader, SiteFooter } from '@/components/site-shell'
 import { OrderProvider } from '@/components/ordering-guide'
 import { CatalogueProvider } from '@/components/catalogue-state'
@@ -9,7 +10,7 @@ import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
   head: (ctx) => {
-    const seo = seoHead(ctx)
+    const seo = storefrontHead(ctx)
     return {
       ...seo,
       links: [

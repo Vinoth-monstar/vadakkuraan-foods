@@ -6,16 +6,6 @@ import { MissionStory } from '@/components/mission-story'
 import { OrderFaq } from '@/components/order-faq'
 
 export const Route = createFileRoute('/')({
-  head: () => ({
-    meta: [
-      { title: 'Vadakkuraan Foods · Traditional Rice & Millet Noodles, Semiya and Pasta' },
-      {
-        name: 'description',
-        content:
-          'Browse 18 varieties of noodles, semiya and pasta made with traditional rice and millets in Thanjavur. Choose your packs and enquire about delivery.',
-      },
-    ],
-  }),
   component: Home,
 })
 
