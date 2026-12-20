@@ -1,0 +1,26 @@
+// Keep the repository build tree-shakeable and independent of a CDN.
+export {
+  AmbientLight,
+  BufferGeometry,
+  CatmullRomCurve3,
+  Color,
+  DirectionalLight,
+  DoubleSide,
+  DynamicDrawUsage,
+  Float32BufferAttribute,
+  InstancedMesh,
+  Mesh,
+  MeshStandardMaterial,
+  Object3D,
+  PerspectiveCamera,
+  PlaneGeometry,
+  Scene,
+  ShaderMaterial,
+  SphereGeometry,
+  SRGBColorSpace,
+  Texture,
+  TubeGeometry,
+  Vector3,
+  WebGLRenderer,
+} from 'three'
+export { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'

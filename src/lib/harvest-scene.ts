@@ -10,7 +10,7 @@ import {
   SRGBColorSpace,
   Texture,
   WebGLRenderer,
-} from 'three'
+} from './harvest-engine.js'
 import { createIngredients } from './harvest-ingredients'
 
 export type Motion = {

@@ -12,9 +12,9 @@ import {
   SphereGeometry,
   TubeGeometry,
   Vector3,
-} from 'three'
-import type { Scene } from 'three'
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
+  type Scene,
+  mergeGeometries,
+} from './harvest-engine.js'
 
 import { shapeAt, type Ingredient } from './ingredient-mix'
 

@@ -1,7 +1,7 @@
 // MonstarX imports application text only. The standalone repo also contains
 // fonts.css, the font packages and all of the original binary media.
 const [fontSheet] = Object.values(
-  import.meta.glob<string>('/fonts.css', { eager: true, query: '?url', import: 'default' }),
+  import.meta.glob<string>('/standalone/fonts.css', { eager: true, query: '?url', import: 'default' }),
 )
 const cdn = 'https://cdn.jsdelivr.net'
 const mediaRoot = fontSheet
