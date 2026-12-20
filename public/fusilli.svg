@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 112">
+ <defs><linearGradient id="green" x1="0" x2=".77" y2="1"><stop stop-color="#4c741e"/><stop offset=".44" stop-color="#9fb82e"/><stop offset=".68" stop-color="#deee7a"/><stop offset="1" stop-color="#82a236"/></linearGradient><path id="twist" d="M3 5C-4 16 20 11 44 30C52 19 27 16 3 5" fill="url(#green)" stroke="#c9e161" stroke-width="1.5"/></defs>
+ <path d="M4 6L44 19L4 34L44 51L4 67L44 84L4 98L41 106" stroke="#557722" stroke-width="9" fill="none"/>
+ <use href="#twist"/><use href="#twist" y="17"/><use href="#twist" y="34"/><use href="#twist" y="51"/><use href="#twist" y="68"/><use href="#twist" y="80"/>
+</svg>

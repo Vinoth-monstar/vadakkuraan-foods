@@ -43,8 +43,14 @@ export function filmInfo(film: KitchenFilm) {
   }
 }
 
-export const featuredFilms = [
-  business.videos.find((film) => /தயாரிப்பதற்கு|சலிக்கும்/.test(film.description)),
-  business.videos.find((film) => /thinai laddu/i.test(film.description)),
-  business.videos.find((film) => /Healthy millet noodles for your family/i.test(film.description)),
-].filter((film): film is KitchenFilm => Boolean(film))
+// The homepage uses short silent cuts. Each opens its complete original in the player.
+export const kitchenChapters = [
+  { id: 'video10', clip: 'rinse', title: 'Rinsing the grains', duration: '0:21' },
+  { id: 'video4', clip: 'sift', title: 'Grinding & sifting', duration: '0:10' },
+  { id: 'video3', clip: 'press', title: 'Pressing the strands', duration: '0:16' },
+  { id: 'video8', clip: 'serve', title: 'Rathasali noodles', duration: '0:10' },
+].map((chapter) => {
+  const original = business.videos.find((film) => film.id === chapter.id)!
+  const path = '/videos/kitchen/' + chapter.clip
+  return { ...chapter, original, preview: path + '.mp4', poster: path + '.webp' }
+})

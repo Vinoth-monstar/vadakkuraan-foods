@@ -1,0 +1,778 @@
+/* The full-bleed backdrop also fills the area behind the home navigation. */
+body:has(.harvest) .site-header {
+  color: #fff8e9;
+}
+body:has(.harvest) .top-bar {
+  border-color: #fff7da40;
+}
+body:has(.harvest) .site-header .brand {
+  filter: brightness(0) invert(98%) sepia(9%) saturate(713%) hue-rotate(330deg);
+}
+body:has(.harvest) .site-header .button-dark,
+.harvest .button-dark {
+  color: #302118;
+  background: #fff6df;
+}
+body:has(.harvest) .site-header .button-dark:hover,
+.harvest .button-dark:hover {
+  background: white;
+}
+body:has(.harvest) .site-header nav :is(a, button):hover {
+  color: #ffdfae;
+}
+.harvest :focus-visible,
+body:has(.harvest) .site-header :focus-visible {
+  outline-color: #ffe09e;
+}
+.harvest {
+  --cream: #fff5df;
+  --gold: #ffdf9c;
+  --hero-height: clamp(560px, 100svh - var(--header), max(790px, 60vw));
+  --stage-bottom: clamp(70px, 10svh, 115px);
+  --orb: min(calc((var(--hero-height) - var(--stage-bottom)) * 0.89), 44vw);
+  margin-top: calc(-1 * var(--header));
+  padding-top: var(--header);
+  position: relative;
+  color: var(--cream);
+  background: #6e1725;
+}
+.harvest-colours,
+.harvest-colours > div,
+.harvest-colours:after,
+.harvest-canvas,
+.harvest-fallback,
+.harvest-flight,
+.harvest-flight img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.harvest-colours {
+  overflow: hidden;
+}
+.harvest-colours > div {
+  transition: opacity 0.92s ease;
+}
+.harvest-colours > [data-tone='rose'] {
+  background: radial-gradient(ellipse at 50% 46%, #bb5044 0%, #9c3436 39%, #7e1d2d 76%, #681522 100%);
+}
+.harvest-colours > [data-tone='gold'] {
+  background: radial-gradient(ellipse at 50% 43%, #d59749 0%, #ac6329 45%, #87451c 80%, #763917 100%);
+}
+.harvest-colours > [data-tone='sage'] {
+  background: radial-gradient(ellipse at 50% 44%, #81964c 0%, #546c39 40%, #314c32 78%, #223e2a 100%);
+}
+.harvest-colours:after {
+  content: '';
+  opacity: 0.052;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23grain)' opacity='.86' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+}
+.harvest-inner {
+  position: relative;
+  height: var(--hero-height);
+  width: 100%;
+}
+.harvest-scene {
+  position: absolute;
+  inset: 0 0 var(--stage-bottom);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.harvest-scene:active {
+  cursor: grabbing;
+}
+.harvest-type {
+  position: absolute;
+  left: 2.25%;
+  width: 95.5%;
+  top: 39.5%;
+  height: min(20.5vw, 45%);
+  transform: translateY(-50%);
+  color: #330506;
+  opacity: 0.4;
+  pointer-events: none;
+  animation: type-enter 0.96s var(--ease);
+}
+.harvest[data-tone='gold'] .harvest-type {
+  color: #582408;
+}
+.harvest[data-tone='sage'] .harvest-type {
+  color: #0e2813;
+}
+.harvest-type svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  font: 950 268px/1 var(--font-sans);
+  letter-spacing: -0.072em;
+  fill: currentColor;
+}
+.harvest-type text {
+  animation: type-weight 1.15s var(--ease);
+}
+.harvest-ring,
+.harvest-origin,
+.harvest-shadow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.harvest-ring {
+  width: var(--orb);
+  height: var(--orb);
+  margin: calc(var(--orb) / -2);
+  color: var(--gold);
+}
+.harvest-dial {
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+.harvest-hand {
+  transform-origin: center;
+  transform: rotate(var(--scrub, var(--marker)));
+  transition: transform 1.15s cubic-bezier(0.22, 0.78, 0.26, 1.06);
+}
+.harvest-scene[data-dragging='true'] .harvest-hand {
+  transition: none;
+}
+.harvest-origin {
+  width: calc(var(--orb) * 0.62);
+  height: calc(var(--orb) * 0.785);
+  margin-top: calc(var(--orb) * -0.3925);
+  margin-left: calc(var(--orb) * -0.31);
+}
+.harvest-shadow {
+  width: calc(var(--orb) * 0.55);
+  height: calc(var(--orb) * 0.091);
+  border-radius: 50%;
+  transform: translate(-50%, calc(var(--orb) * 0.376));
+  background: radial-gradient(ellipse closest-side, #16080782, transparent);
+  filter: blur(7px);
+  animation: breathe-shadow 3.53s ease-in-out infinite alternate;
+}
+.harvest-canvas {
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+[data-ready='true'] .harvest-canvas {
+  opacity: 1;
+}
+.harvest-flight {
+  z-index: 2;
+}
+.harvest-flight img {
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.harvest-flight img.active {
+  opacity: 1;
+}
+[data-ready='true'] .harvest-flight:not(.in-flight),
+[data-ready='true'] .harvest-fallback {
+  visibility: hidden;
+}
+.harvest-flight.in-flight {
+  z-index: 5;
+}
+[data-ready='false'] .harvest-flight:not(.in-flight) {
+  transform: perspective(900px) translateX(var(--push, 0%)) rotateY(var(--lean, 0deg));
+  transition: transform 0.4s;
+}
+[data-ready='false'] .harvest-flight:not(.in-flight) img.active {
+  animation:
+    foil-arrival 0.9s var(--ease),
+    foil-hover 5s 0.9s ease-in-out infinite;
+}
+.harvest-fallback {
+  font-size: clamp(12px, 1.8vw, 26px);
+  animation: kernel-burst 0.94s var(--ease);
+  overflow: hidden;
+}
+.harvest-fallback i {
+  display: block;
+  position: absolute;
+  transform: rotate(var(--angle));
+  animation: kernel-spin 5s ease-in-out infinite alternate;
+  background: no-repeat center / contain;
+  width: var(--length);
+  aspect-ratio: 1;
+}
+.harvest-fallback [data-shape='redRice'],
+.harvest-fallback [data-shape='whiteRice'] {
+  width: calc(var(--length) * 0.77);
+  aspect-ratio: 4.1;
+  border-radius: 41% 48% 44% 53%;
+  background: linear-gradient(#f9a17a, #c55c39 52%, #823220);
+}
+.harvest-fallback [data-shape='whiteRice'] {
+  background: linear-gradient(#ffffef, #ffecc5 53%, #ceae72);
+}
+.harvest-fallback [data-shape='noodles'] {
+  width: calc(var(--length) * 1.9);
+  background-image: url('/noodle-curl.svg');
+}
+.harvest-fallback [data-shape='milletEar'] {
+  height: calc(var(--length) * 2.55);
+  background-image: url('/millet-ear.svg');
+}
+.harvest-fallback [data-shape='millet'] {
+  width: calc(var(--length) * 0.25);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 30% 30%, #fff0b9, #b78b44);
+  box-shadow:
+    0.45em -0.12em 0 -0.05em #f8cf83,
+    -0.15em 0.36em 0 -0.035em #e4bd70;
+}
+.harvest-fallback [data-shape='semiya'] {
+  height: calc(var(--length) * 1.45);
+  width: calc(var(--length) * 0.34);
+  border-radius: 25%;
+  background: repeating-linear-gradient(90deg, #ffe4a1 0 1px, transparent 1px 3px);
+}
+.harvest-fallback [data-shape='moringa'] {
+  width: calc(var(--length) * 1.95);
+  background-image: url('/moringa-sprig.svg');
+}
+.harvest-fallback [data-shape='fusilli'] {
+  height: calc(var(--length) * 1.63);
+  background-image: url('/fusilli.svg');
+}
+.harvest-top,
+.harvest-content {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.harvest-top {
+  top: clamp(23px, 4.1svh, 56px);
+  align-items: center;
+}
+.harvest-top > span,
+.harvest-top button,
+.harvest-meta,
+.harvest-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(10px, 0.82vw, 14px);
+  font-weight: 670;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: 0.17em;
+}
+.harvest-top > span svg {
+  transform: rotate(-19deg);
+  color: var(--gold);
+}
+.harvest-top button {
+  pointer-events: auto;
+  padding: 11px 0 11px 13px;
+  gap: 7px;
+  letter-spacing: 0.13em;
+}
+.harvest-actions {
+  display: flex;
+  align-items: center;
+}
+.harvest-actions .watch-film {
+  padding: 6px 0;
+  gap: 10px;
+}
+.watch-film > span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--cream);
+  border-radius: 50%;
+  border: 1px solid #fff6df97;
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.watch-film:hover > span {
+  background: var(--cream);
+  color: #38200f;
+}
+.watch-film > span svg {
+  width: 11px;
+  margin-left: 2px;
+}
+.watch-film small {
+  color: var(--gold);
+  font-size: 1em;
+  margin-left: -4px;
+}
+.harvest-actions .harvest-pause {
+  padding-left: 0;
+}
+.harvest-pause:before {
+  content: '';
+  height: 16px;
+  width: 1px;
+  margin: 0 13px 0 20px;
+  background: #fff6df63;
+}
+.harvest-content {
+  bottom: clamp(44px, 8svh, 105px);
+  align-items: end;
+}
+.harvest-copy {
+  width: 31%;
+}
+.harvest-copy h1 {
+  font: 500 clamp(50px, min(5.5vw, 9.2svh), 104px)/0.95 var(--font-display);
+  letter-spacing: -0.044em;
+  margin: 16px 0 12px;
+}
+.harvest-copy h1 em {
+  display: block;
+  white-space: nowrap;
+  font-size: 0.75em;
+  color: #ffe3b5;
+  margin-top: 3px;
+  letter-spacing: -0.03em;
+}
+.harvest-copy [lang='ta'] {
+  font-weight: 600;
+  font-size: clamp(17px, 1.39vw, 24px);
+  line-height: 1.42;
+  margin-bottom: clamp(18px, 2.7svh, 38px);
+}
+.harvest-reveal {
+  animation: harvest-enter 0.8s var(--ease);
+}
+.harvest-meta {
+  color: var(--gold);
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.harvest-meta span {
+  height: 1px;
+  width: 30px;
+  background: currentColor;
+  opacity: 0.65;
+}
+.harvest-content a {
+  pointer-events: auto;
+}
+.harvest .button-dark {
+  min-height: clamp(47px, 3.8vw, 62px);
+  gap: 18px;
+}
+.harvest-note {
+  width: 23%;
+  max-width: 335px;
+}
+.harvest-note p {
+  font: 500 clamp(22px, 2.03vw, 35px)/1.14 var(--font-display);
+  letter-spacing: -0.018em;
+  margin: 14px 0 clamp(20px, 3svh, 34px);
+  text-wrap: balance;
+}
+.harvest-note a {
+  color: var(--cream);
+  text-decoration-color: #fff6df91;
+}
+.harvest-note a:hover {
+  color: #ffe5b3;
+}
+.harvest-switch {
+  position: absolute;
+  bottom: clamp(24px, 4.1svh, 55px);
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+  gap: 16px;
+}
+.harvest-options {
+  display: flex;
+  align-items: center;
+  gap: clamp(13px, 1.22vw, 23px);
+  pointer-events: auto;
+}
+.harvest-hint {
+  font-size: 10px;
+  letter-spacing: 0.19em;
+  opacity: 0.9;
+  gap: 8px;
+}
+.harvest-swatch,
+.harvest-arrow {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  width: clamp(42px, 3.5vw, 59px);
+  position: relative;
+}
+.harvest-swatch {
+  background: var(--sky);
+  transition: transform 0.3s;
+}
+.harvest-swatch:after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--cream);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.77);
+  transition:
+    opacity 0.4s,
+    transform 0.55s var(--ease);
+}
+.harvest-swatch[aria-pressed='true']:after {
+  opacity: 1;
+  transform: scale(1);
+}
+.harvest-swatch img {
+  height: 77%;
+  position: absolute;
+  width: auto;
+  transform: rotate(6deg);
+  transition: transform 0.3s;
+}
+.harvest-swatch:hover img {
+  transform: scale(1.1);
+}
+.harvest-swatch:hover {
+  transform: translateY(-2px);
+}
+.harvest-arrow {
+  border: 1px solid #fff3d876;
+  margin: 0 4px;
+}
+.harvest-arrow:hover {
+  background: var(--cream);
+  color: #432312;
+}
+.harvest[data-paused='true'] * {
+  animation-play-state: paused !important;
+}
+.harvest[data-paused='true']
+  :is(.harvest-type, .harvest-type text, .harvest-reveal, .harvest-flight img, .harvest-fallback) {
+  animation: none !important;
+}
+@keyframes harvest-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes type-enter {
+  from {
+    opacity: 0.01;
+    transform: translateY(-37%) scale(0.9);
+  }
+  to {
+    opacity: 0.4;
+    transform: translateY(-50%);
+  }
+}
+@keyframes type-weight {
+  from {
+    font-weight: 510;
+  }
+  to {
+    font-weight: 950;
+  }
+}
+@keyframes breathe-shadow {
+  from {
+    opacity: 0.52;
+    scale: 0.88;
+  }
+  to {
+    opacity: 1;
+    scale: 1.02;
+  }
+}
+@keyframes kernel-burst {
+  from {
+    transform: rotate(-8deg) scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes kernel-spin {
+  from {
+    transform: translate(-12px, 9px) rotate(var(--angle)) rotateX(22deg);
+  }
+  to {
+    transform: translate(17px, -24px) rotate(calc(var(--angle) + 135deg)) rotateY(50deg);
+  }
+}
+@keyframes foil-arrival {
+  from {
+    opacity: 0;
+    transform: perspective(1000px) translateX(45%) rotateY(-75deg) rotateZ(13deg) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes foil-hover {
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(-8deg) rotateZ(0deg);
+  }
+  50% {
+    transform: perspective(900px) translateY(-4%) rotateY(18deg) rotateZ(6deg);
+  }
+}
+@media (max-width: 1050px) {
+  .harvest {
+    --orb: min(calc((var(--hero-height) - var(--stage-bottom)) * 0.83), 47vw);
+  }
+  .harvest-note {
+    width: 24%;
+  }
+  .harvest-copy h1 {
+    font-size: 5.45vw;
+  }
+  .harvest-copy [lang='ta'] {
+    font-size: 16px;
+  }
+  .harvest-meta {
+    letter-spacing: 0.1em;
+    font-size: 10px;
+  }
+  .harvest-meta span {
+    width: 17px;
+  }
+}
+@media (max-width: 900px) {
+  body:has(.harvest) .site-header nav {
+    color: var(--green);
+  }
+  body:has(.harvest) .site-header nav :is(a, button):hover {
+    color: #923421;
+  }
+  .harvest {
+    --hero-height: clamp(590px, 100svh - var(--header), 700px);
+    --stage-bottom: 120px;
+    --orb: min(52vw, 460px);
+  }
+  .harvest-content {
+    bottom: 44px;
+  }
+  .harvest-copy {
+    width: 33%;
+  }
+  .harvest-note {
+    width: 26%;
+  }
+  .harvest-note p {
+    font-size: 21px;
+  }
+  .harvest-note a {
+    font-size: 13px;
+  }
+  .harvest-switch {
+    bottom: 32px;
+  }
+  .harvest-options {
+    gap: 12px;
+  }
+  .harvest-swatch,
+  .harvest-arrow {
+    width: 36px;
+  }
+}
+@media (max-width: 700px) {
+  .harvest {
+    --hero-height: clamp(632px, 100svh - var(--header), 900px);
+    --stage-bottom: clamp(299px, 36svh, 348px);
+    --orb: min(calc((var(--hero-height) - var(--stage-bottom) - 28px) * 0.95), 88vw);
+  }
+  .harvest-top {
+    top: 8px;
+  }
+  .harvest-top > span,
+  .harvest-top button,
+  .harvest-meta,
+  .harvest-hint {
+    font-size: 9px;
+    gap: 6px;
+    letter-spacing: 0.14em;
+  }
+  .harvest-top svg {
+    width: 14px;
+  }
+  .harvest-actions .watch-film {
+    gap: 6px;
+    min-height: 44px;
+    letter-spacing: 0.08em;
+  }
+  .watch-film > span {
+    width: 23px;
+    height: 23px;
+  }
+  .watch-film > span svg {
+    width: 9px;
+  }
+  .harvest-actions .harvest-pause {
+    min-height: 44px;
+    padding-right: 6px;
+    margin-right: -6px;
+  }
+  .harvest-pause:before {
+    margin: 0 5px 0 12px;
+  }
+  .harvest-pause span {
+    display: none;
+  }
+  .harvest-scene {
+    top: 32px;
+  }
+  .harvest-type {
+    top: 47%;
+    height: min(27vw, 43%);
+  }
+  .harvest-fallback {
+    font-size: 15px;
+  }
+  .harvest-switch {
+    bottom: calc(var(--stage-bottom) - 56px);
+    gap: 8px;
+  }
+  .harvest-hint {
+    font-size: 8px;
+  }
+  .harvest-options {
+    gap: 15px;
+  }
+  .harvest-swatch,
+  .harvest-arrow {
+    width: 39px;
+  }
+  .harvest-content {
+    bottom: clamp(30px, 5.7svh, 60px);
+    width: 93%;
+    justify-content: center;
+    align-items: baseline;
+    text-align: center;
+  }
+  .harvest-copy {
+    width: 100%;
+  }
+  .harvest-copy h1 {
+    font-size: clamp(37px, 10.2vw, 57px);
+    margin: 11px 0 8px;
+  }
+  .harvest-copy h1 em {
+    font-size: 0.9em;
+    display: inline;
+    white-space: normal;
+  }
+  .harvest-copy [lang='ta'] {
+    font-size: 17px;
+    margin-bottom: 18px;
+  }
+  .harvest[data-tone='sage'] .harvest-copy h1 {
+    font-size: clamp(30px, 8vw, 45px);
+  }
+  .harvest-meta {
+    justify-content: center;
+  }
+  .harvest-note {
+    display: contents;
+  }
+  .harvest-note > div {
+    display: none;
+  }
+  .harvest-copy .button-dark {
+    font-size: 13px;
+    margin-right: 45%;
+    gap: 8px;
+    padding-inline: 18px;
+  }
+  .harvest-note a {
+    position: absolute;
+    bottom: 4px;
+    left: 53%;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 384px) {
+  .harvest-state {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  .watch-film small {
+    display: none;
+  }
+  .harvest-top > span {
+    letter-spacing: 0.06em;
+  }
+  .harvest-copy h1 {
+    font-size: 34px;
+  }
+  .harvest-note a,
+  .harvest-copy .button-dark {
+    font-size: 12px;
+  }
+  .harvest-copy .button-dark {
+    padding-inline: 14px;
+  }
+  .harvest-swatch,
+  .harvest-arrow {
+    width: 35px;
+  }
+}
+@media (max-height: 720px) and (max-width: 700px) {
+  .harvest {
+    --hero-height: clamp(549px, 100svh - var(--header), 650px);
+    --stage-bottom: 252px;
+  }
+  .harvest-content {
+    bottom: 22px;
+  }
+  .harvest-switch {
+    bottom: calc(var(--stage-bottom) - 51px);
+    gap: 6px;
+  }
+  .harvest-copy h1 {
+    margin: 7px 0 5px;
+    font-size: min(9.8vw, 40px);
+  }
+  .harvest-copy [lang='ta'] {
+    margin-bottom: 12px;
+    font-size: 16px;
+  }
+  .harvest-copy .button-dark {
+    min-height: 44px;
+  }
+  .harvest[data-tone='sage'] .harvest-copy h1 {
+    font-size: min(7.6vw, 35px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .harvest-flight {
+    transform: none !important;
+  }
+}

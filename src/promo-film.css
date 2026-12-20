@@ -1,0 +1,221 @@
+/* The pouch travels behind the film as it settles into the catalogue. */
+.promo {
+  --film-cream: #fff6df;
+  position: relative;
+  z-index: 6;
+  color: var(--film-cream);
+  background: #24190f;
+}
+.promo-frame {
+  position: relative;
+  overflow: hidden;
+}
+.promo-frame video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: contain;
+}
+.promo-frame::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 58% 68% at 0 100%, #160b05e8 0%, #160b0599 49%, transparent 76%),
+    radial-gradient(ellipse 51% 40% at 100% 100%, #160b05ea 0%, #160b057c 56%, transparent 85%);
+}
+.promo-caption {
+  position: absolute;
+  max-width: none;
+  width: 90%;
+  bottom: clamp(32px, 4.5vw, 84px);
+  inset-inline: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.promo-caption .eyebrow {
+  color: #ffdf9c;
+  margin-bottom: clamp(12px, 1.2vw, 23px);
+}
+.promo-caption .eyebrow::before {
+  content: '';
+  width: clamp(28px, 3vw, 64px);
+  height: 1px;
+  background: currentColor;
+}
+.promo h2.display {
+  font-size: min(4.3vw, 69px);
+  line-height: 0.97;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 18px #210f0355;
+}
+.promo h2 em {
+  display: block;
+  color: #ffe1ab;
+}
+.promo :focus-visible {
+  outline-color: #ffdf9c;
+}
+.promo-controls,
+.promo-timing {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 0.85vw, 15px);
+}
+.promo-timing {
+  font-size: clamp(12px, 0.97vw, 16px);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.6vw;
+}
+.promo-track {
+  height: 2px;
+  width: clamp(35px, 6vw, 110px);
+  background: #fff4da69;
+}
+.promo-track > span {
+  display: block;
+  height: 100%;
+  background: #ffdf9c;
+  transform-origin: left;
+  transition: transform 0.26s linear;
+}
+.promo button {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 3.6vw, 58px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #24180e57;
+  border: 1px solid #fff5e28a;
+  backdrop-filter: blur(8px);
+}
+.promo button svg {
+  width: 42%;
+  height: auto;
+  stroke-width: 1.7;
+}
+.promo button.promo-play,
+.promo button:hover {
+  background: var(--film-cream);
+  color: #281a0c;
+}
+.promo button.promo-play:hover {
+  background: #ffdf9c;
+}
+.promo-theatre {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  background: #0c0906;
+  color: var(--film-cream);
+  overscroll-behavior: contain;
+}
+.promo-theatre::backdrop {
+  background: #0c0906;
+}
+.promo-theatre video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.promo-theatre button {
+  position: absolute;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .promo-frame video {
+    transition: transform 1.4s var(--ease);
+  }
+  .promo[data-revealed='false'] .promo-frame video {
+    transform: scale(1.055);
+  }
+  @media (max-width: 860px) {
+    .promo[data-revealed='false'] .promo-frame video {
+      transform: none;
+    }
+  }
+  .promo[data-revealed='true'] .promo-caption {
+    animation: film-enter 0.85s var(--ease) both;
+  }
+  @supports (animation-timeline: view()) {
+    .promo[data-revealed='true'] .promo-caption {
+      animation: film-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+  }
+  @keyframes film-enter {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+  }
+}
+@media (min-width: 861px) and (max-width: 1130px) {
+  .promo-timing {
+    gap: 6px;
+    margin: 0;
+  }
+  .promo-track {
+    width: 3vw;
+  }
+}
+@media (max-width: 860px) {
+  .promo-frame::after {
+    display: none;
+  }
+  .promo-caption {
+    position: static;
+    align-items: center;
+    padding-block: clamp(24px, 5.5vw, 44px);
+  }
+  .promo-caption .eyebrow {
+    font-size: 10px;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .promo h2.display {
+    font-size: clamp(25px, 6.9vw, 48px);
+  }
+  .promo-controls {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: 12px 6px;
+  }
+  .promo-timing {
+    grid-column: 1 / -1;
+    margin: 0 5px;
+    gap: 10px;
+    font-size: 11px;
+  }
+  .promo-track {
+    flex: 1;
+  }
+}
+@media (max-width: 370px) {
+  .promo-caption {
+    gap: 6px;
+  }
+  .promo-controls {
+    column-gap: 2px;
+  }
+  .promo h2.display {
+    font-size: 6.65vw;
+  }
+  .promo-controls button {
+    width: 40px;
+  }
+}

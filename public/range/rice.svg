@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 270 460" fill="none" stroke="#fff3cd" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <g id="blade"><path d="M0 0Q29 -117 145 -166Q42 -103 0 0Z" fill="#fff3cd" fill-opacity=".14"/><path d="M0 0Q36 -110 145 -166M6 -19Q36 -96 111 -145" stroke-width="1.1"/></g>
+    <g id="grass"><path d="M0 0Q-113 -88 -75 -258Q-87 -123 0 0Z" fill="#fff3cd" fill-opacity=".11"/><path d="M0 0Q-101 -111 -75 -258M-12 -18Q-94 -125 -79 -207" stroke-width="1.1"/></g>
+    <g id="grain">
+      <path d="M0 0C-7 6 -6.5 19 0 24C6.8 18 6 6 0 0Z" fill="#fff3cd" fill-opacity=".12"/>
+      <path d="M0 2Q-3 13 0 24L.5 31M1 6Q3 11 1.5 17" stroke-width="1.1"/>
+    </g>
+    <g id="spikelet">
+      <path d="M0 0 Q-6 28 2 67"/>
+      <use xlink:href="#grain" transform="translate(-2 12) rotate(31)"/>
+      <use xlink:href="#grain" transform="translate(-2 19) rotate(-29)"/>
+      <use xlink:href="#grain" transform="translate(-2 35) rotate(25)"/>
+      <use xlink:href="#grain" transform="translate(0 44) rotate(-26)"/>
+      <use xlink:href="#grain" transform="translate(2 63) rotate(7)"/>
+    </g>
+    <g id="paddy">
+      <path d="M169 232C161 31 40 31 5 112M168 222C149 41 60 30 11 105"/>
+      <path d="M121 92Q46 39 8 140M105 77Q38 79 33 145M140 119Q67 61 65 150M151 147Q92 91 98 166M160 174Q125 133 127 191"/>
+      <use xlink:href="#spikelet" transform="translate(16 94) rotate(19) scale(.68)"/>
+      <use xlink:href="#spikelet" transform="translate(10 123) rotate(5) scale(.81)"/>
+      <use xlink:href="#spikelet" transform="translate(35 125) rotate(8) scale(.89)"/>
+      <use xlink:href="#spikelet" transform="translate(65 139) rotate(-3) scale(.94)"/>
+      <use xlink:href="#spikelet" transform="translate(97 158) rotate(-5) scale(.88)"/>
+      <use xlink:href="#spikelet" transform="translate(127 184) rotate(-4) scale(.83)"/>
+      <use xlink:href="#grain" transform="translate(35 74) rotate(66)"/>
+      <use xlink:href="#grain" transform="translate(57 65) rotate(80)"/>
+      <use xlink:href="#grain" transform="translate(78 65) rotate(108)"/>
+      <use xlink:href="#grain" transform="translate(103 77) rotate(117)"/>
+      <use xlink:href="#grain" transform="translate(125 99) rotate(127)"/>
+      <use xlink:href="#grain" transform="translate(142 122) rotate(131)"/>
+      <use xlink:href="#grain" transform="translate(155 150) rotate(145)"/>
+    </g>
+  </defs>
+  <g opacity=".7">
+    <use xlink:href="#blade" transform="translate(82 464) rotate(-24) scale(1.64)"/>
+    <use xlink:href="#grass" transform="translate(131 480) rotate(8) scale(1.25)"/>
+    <use xlink:href="#blade" transform="translate(112 479) rotate(-1) scale(1.14)"/>
+  </g>
+  <path d="M72 470Q163 314 167 208M78 470Q166 315 170 208" stroke-width="2.3"/>
+  <use xlink:href="#paddy" transform="translate(0 -4)"/>
+  <use xlink:href="#blade" transform="translate(141 314) rotate(-19) scale(1.42)"/>
+  <use xlink:href="#grass" transform="translate(89 445) rotate(-21) scale(1.02 .87)"/>
+  <use xlink:href="#blade" transform="translate(35 479) scale(-1 1) rotate(-6)"/>
+  <g transform="translate(151 189) scale(-.82 .82) rotate(-13)">
+    <use xlink:href="#paddy"/><path d="M169 230Q165 303 134 380" stroke-width="3"/>
+  </g>
+</svg>
