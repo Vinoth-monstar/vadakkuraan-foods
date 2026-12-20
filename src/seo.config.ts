@@ -115,9 +115,6 @@ export const seo: SeoConfig = {
     "/products/$slug",
     "/robots.txt",
     "/sitemap.xml"
-  ],
-  "privatePaths": [
-    "/"
   ]
 }
 
