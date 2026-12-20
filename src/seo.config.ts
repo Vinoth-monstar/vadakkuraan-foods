@@ -27,7 +27,7 @@ export const seo: SeoConfig = {
   "imageAlt": "Vadakkuraan Foods packs of Poongar Rice Noodles, Kambu Semiya and Thuyamalli Murungai Pasta.",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
-  "indexable": false,
+  "indexable": true,
   "robots": {
     "mode": "allow",
     "disallow": [],
@@ -37,7 +37,26 @@ export const seo: SeoConfig = {
   "sitemap": {
     "enabled": true,
     "exclude": [],
-    "extra": []
+    "extra": [
+      "/products/poongar-rice-noodles",
+      "/products/kambu-semiya",
+      "/products/thuyamalli-murungai-pasta",
+      "/products/rathasali-noodles",
+      "/products/kuthiraivali-noodles",
+      "/products/karuppu-kavuni-noodles",
+      "/products/thuyamalli-murungai-noodles",
+      "/products/kullakar-noodles",
+      "/products/varagu-noodles",
+      "/products/rathasali-semiya",
+      "/products/poongar-semiya",
+      "/products/varagu-semiya",
+      "/products/ragi-semiya",
+      "/products/thuyamalli-murungai-semiya",
+      "/products/kullakar-semiya",
+      "/products/karuppu-kavuni-semiya",
+      "/products/kuthiraivali-semiya",
+      "/products/poongar-pasta"
+    ]
   },
   "llms": {
     "enabled": true,

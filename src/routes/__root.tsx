@@ -7,19 +7,12 @@ import { OrderProvider } from '@/components/ordering-guide'
 import { CatalogueProvider } from '@/components/catalogue-state'
 import { fontSheets } from '@/lib/storefront-assets'
 import appCss from '../styles.css?url'
+import { seoConfig, seoHead } from '@/lib/monstarx/seo'
 
 export const Route = createRootRoute({
   head: (ctx) => {
-    const seo = storefrontHead(ctx)
-    return {
-      ...seo,
-      links: [
-        ...seo.links,
-        ...fontSheets.map((href) => ({ rel: 'stylesheet', href })),
-        { rel: 'stylesheet', href: appCss },
-        { rel: 'icon', href: '/grain.svg', type: 'image/svg+xml' },
-      ],
-    }
+    const seo = seoHead(ctx)
+    return { ...seo, links: [...seo.links, ...seo.links, ...fontSheets.map((href) => ({ rel: 'stylesheet', href })), { rel: 'stylesheet', href: appCss }, { rel: 'icon', href: '/grain.svg', type: 'image/svg+xml' }] }
   },
   shellComponent: RootDocument,
   component: RootLayout,
