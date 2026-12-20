@@ -29,12 +29,13 @@ const fallbackSeeds = Array.from({ length: 44 }, (_, i) => {
   const a = i * 2.39996,
     radius = 0.72 + 0.3 * Math.cos(i * 43.8)
   return {
-    left: 50 + Math.cos(a) * radius * 47 + '%',
-    top: 48 + Math.sin(a) * radius * 39 + '%',
+    // Keep inline styles identical across the preview server and browser math engines.
+    left: (50 + Math.cos(a) * radius * 47).toFixed(3) + '%',
+    top: (48 + Math.sin(a) * radius * 39).toFixed(3) + '%',
     '--angle': ((i * 121) % 360) + 'deg',
-    '--length': 1.2 + Math.sin(i * 4.1) * 0.53 + 'em',
-    animationDelay: -i * 0.73 + 's',
-    animationDuration: 4 + (i % 5) * 0.65 + 's',
+    '--length': (1.2 + Math.sin(i * 4.1) * 0.53).toFixed(3) + 'em',
+    animationDelay: -i * 730 + 'ms',
+    animationDuration: 4000 + (i % 5) * 650 + 'ms',
   } as CSSProperties
 })
 
