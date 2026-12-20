@@ -5,9 +5,6 @@
 @import './grain-story.css';
 @import './kitchen-story.css';
 @import './story-faq.css';
-@import '@fontsource-variable/dm-sans/wght.css';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-500-italic.css';
 
 @theme {
   --font-sans: 'DM Sans Variable', 'Avenir Next', Arial, sans-serif;

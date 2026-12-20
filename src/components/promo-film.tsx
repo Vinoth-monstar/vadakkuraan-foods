@@ -1,8 +1,9 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { useEffect, useRef, useState } from 'react'
 import { Maximize2, Pause, Play, Volume2, VolumeX, X } from 'lucide-react'
 
-const source = '/videos/our-film.mp4'
-const poster = '/videos/our-film.webp'
+const source = mediaUrl('/videos/our-film.mp4')
+const poster = mediaUrl('/videos/our-film.webp')
 const label = 'From our grains to your table'
 // An edge touching the viewport without any visible pixels should not start playback.
 const visibilityThreshold = 0.001

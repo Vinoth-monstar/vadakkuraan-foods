@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { memo, useEffect, useRef, type CSSProperties } from 'react'
 import { useScrollChapters } from './use-scroll-chapters'
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Wheat } from 'lucide-react'
@@ -85,6 +86,7 @@ function Bowl({ name, current }: { name: Grain; current?: boolean }) {
       data-current={current}
       aria-hidden="true"
       style={{
+        backgroundImage: 'url(' + mediaUrl('/grains/bowls.webp') + ')',
         backgroundPosition: (cell % 3) * 50 + '% ' + Math.floor(cell / 3) * 50 + '%',
       }}
     />

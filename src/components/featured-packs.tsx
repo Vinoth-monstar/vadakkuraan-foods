@@ -367,6 +367,7 @@ export function FeaturedPacks({ landing, browseAll, filmOpen, watchFilm }: Featu
               {featured.map((p, i) => (
                 <img
                   key={p.id}
+                  crossOrigin="anonymous"
                   src={p.image}
                   alt={p.name + ' pouch'}
                   aria-hidden={i !== index}

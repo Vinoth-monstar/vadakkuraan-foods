@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Menu, Wheat, X } from 'lucide-react'
@@ -22,7 +23,7 @@ export function SiteHeader() {
       </a>
       <div className="page-width top-bar">
         <Link to="/" className="brand" onClick={close} aria-label="Vadakkuraan Foods home">
-          <img src="/brand.png" alt="Vadakkuraan Foods" width="990" height="395" />
+          <img src={mediaUrl('/brand.png')} alt="Vadakkuraan Foods" width="990" height="395" />
         </Link>
         <nav aria-label="Main navigation" id="navigation" data-open={open} onClick={close}>
           <Link to="/" hash="products">
@@ -97,7 +98,7 @@ export function SiteFooter() {
       <div className="footer-links">
         <div>
           <Link to="/" className="brand">
-            <img width="990" height="395" src="/brand.png" alt="Vadakkuraan Foods" />
+            <img width="990" height="395" src={mediaUrl('/brand.png')} alt="Vadakkuraan Foods" />
           </Link>
           <p>Thanjavur, Tamil Nadu, India</p>
         </div>

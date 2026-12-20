@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { business } from '@/lib/business'
 
 export type KitchenFilm = (typeof business.videos)[number]
@@ -51,6 +52,6 @@ export const kitchenChapters = [
   { id: 'video8', clip: 'serve', title: 'Rathasali noodles', duration: '0:10' },
 ].map((chapter) => {
   const original = business.videos.find((film) => film.id === chapter.id)!
-  const path = '/videos/kitchen/' + chapter.clip
+  const path = mediaUrl('/videos/kitchen/' + chapter.clip)
   return { ...chapter, original, preview: path + '.mp4', poster: path + '.webp' }
 })

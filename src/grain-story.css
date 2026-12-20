@@ -192,7 +192,7 @@
   width: 100%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: url('/grains/bowls.webp') no-repeat center / 300% 300%;
+  background: no-repeat center / 300% 300%;
   clip-path: circle(49% at center);
 }
 .grain-dish .grain-bowl {

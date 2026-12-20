@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { useEffect, useRef } from 'react'
 import { Sprout, Sunrise } from 'lucide-react'
 import land from '@/lib/land-dots.json'
@@ -212,7 +213,14 @@ function WorldBowl() {
         <circle cx={167} cy={37} r={3} />
         <circle cx={42} cy={239} r={1.8} />
       </svg>
-      <img alt="" src="/story/semiya.webp" width={1050} height={700} loading="lazy" decoding="async" />
+      <img
+        alt=""
+        src={mediaUrl('/story/semiya.webp')}
+        width={1050}
+        height={700}
+        loading="lazy"
+        decoding="async"
+      />
     </div>
   )
 }

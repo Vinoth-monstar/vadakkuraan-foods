@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowUpRight, MessageCircle, Plus } from 'lucide-react'
 import { contact, featured } from '@/lib/catalogue'
@@ -113,7 +114,14 @@ function PackParcel() {
           <path d="M96 185h268M104 292h253" stroke="#d6a96e" strokeWidth="2.5" />
         </g>
       </svg>
-      <img className="parcel-logo" src="/brand.png" alt="" loading="lazy" width={990} height={395} />
+      <img
+        className="parcel-logo"
+        src={mediaUrl('/brand.png')}
+        alt=""
+        loading="lazy"
+        width={990}
+        height={395}
+      />
     </div>
   )
 }

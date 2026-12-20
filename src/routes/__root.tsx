@@ -4,6 +4,7 @@ import { seoConfig, seoHead } from '@/lib/monstarx/seo'
 import { SiteHeader, SiteFooter } from '@/components/site-shell'
 import { OrderProvider } from '@/components/ordering-guide'
 import { CatalogueProvider } from '@/components/catalogue-state'
+import { fontSheets } from '@/lib/storefront-assets'
 import appCss from '../styles.css?url'
 
 export const Route = createRootRoute({
@@ -13,6 +14,7 @@ export const Route = createRootRoute({
       ...seo,
       links: [
         ...seo.links,
+        ...fontSheets.map((href) => ({ rel: 'stylesheet', href })),
         { rel: 'stylesheet', href: appCss },
         { rel: 'icon', href: '/grain.svg', type: 'image/svg+xml' },
       ],

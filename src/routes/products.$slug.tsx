@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
 import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Plus, Wheat } from 'lucide-react'
@@ -43,7 +44,7 @@ function ProductDetails({ item }: { item: Product }) {
     .sort((a, b) => Number(b.grain === item.grain) - Number(a.grain === item.grain))
     .slice(0, 3)
   const label = item.label
-  const labelImage = '/products/' + item.id + (view === 'art' ? '-label.webp' : '-back.jpeg')
+  const labelImage = mediaUrl('/products/' + item.id + (view === 'art' ? '-label.webp' : '-back.jpeg'))
   const question =
     'Vanakkam! Could you send the latest pack label, ingredients, allergens and cooking instructions for ' +
     item.name +

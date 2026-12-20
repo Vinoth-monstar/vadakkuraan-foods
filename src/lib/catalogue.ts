@@ -1,3 +1,4 @@
+import { mediaUrl } from '@/lib/storefront-assets'
 export const categories = ['Noodles', 'Semiya', 'Pasta'] as const
 export type Category = (typeof categories)[number]
 const tamilCategory = { Noodles: 'நூடுல்ஸ்', Semiya: 'சேமியா', Pasta: 'பாஸ்தா' }
@@ -73,8 +74,8 @@ function pack(id: number, grain: Grain, category: Category, serving: string) {
     serving,
     info,
     label: labels[id],
-    image: '/products/' + id + '.webp',
-    small: '/products/' + id + '-small.webp',
+    image: mediaUrl('/products/' + id + '.webp'),
+    small: mediaUrl('/products/' + id + '-small.webp'),
     keywords: aliases.join(' ').toLowerCase().normalize(),
   }
 }
