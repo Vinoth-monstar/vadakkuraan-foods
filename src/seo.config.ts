@@ -68,6 +68,9 @@ export const seo: SeoConfig = {
       "path": "/llms.txt"
     },
     {
+      "path": "/products/$slug"
+    },
+    {
       "path": "/robots.txt"
     },
     {
@@ -78,8 +81,12 @@ export const seo: SeoConfig = {
     "/",
     "/kitchen",
     "/llms.txt",
+    "/products/$slug",
     "/robots.txt",
     "/sitemap.xml"
+  ],
+  "privatePaths": [
+    "/"
   ]
 }
 
