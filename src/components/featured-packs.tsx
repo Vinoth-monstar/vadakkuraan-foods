@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { featured } from '@/lib/catalogue'
 import { ingredientMix, shapeAt } from '@/lib/ingredient-mix'
-import type { Motion } from '@/lib/harvest-scene'
+import type { createHarvestScene, Motion } from '@/lib/harvest-scene'
 
 const titles = [
   ['Poongar', 'Rice Noodles'],
@@ -158,7 +158,7 @@ export function FeaturedPacks({ landing, browseAll, filmOpen, watchFilm }: Featu
     const source = origin.current!
     const images = [...source.querySelectorAll('img')]
     let cancelled = false
-    let instance: ReturnType<typeof import('@/lib/harvest-scene').createHarvestScene> | undefined
+    let instance: ReturnType<typeof createHarvestScene> | undefined
     async function start() {
       if (!window.WebGL2RenderingContext) return
       const gl = el.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true })

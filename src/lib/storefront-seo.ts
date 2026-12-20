@@ -1,12 +1,12 @@
 import { products } from './catalogue'
-import { seoConfig, seoHead, type SeoHeadContext } from './monstarx/seo'
+import { seoConfig, type seoHead, type SeoHeadContext } from './monstarx/seo'
 
 // The native workspace syncs text only. Pin the cards to the same GitHub
 // revision as the home and kitchen images in the MonstarX sharing settings.
 const cards =
   'https://cdn.jsdelivr.net/gh/Vinoth-monstar/vadakkuraan-foods@c7a13b7e9c66b09099ba991a46b6eb6eb375ce2a/public/social/'
 
-export function storefrontHead(ctx: SeoHeadContext) {
+export function storefrontConfig(ctx: SeoHeadContext) {
   const match = ctx.matches?.at(-1)
   const path = match?.fullPath || match?.pathname || '/'
   const pathname = match?.pathname?.replace(/\/$/, '')
@@ -42,9 +42,14 @@ export function storefrontHead(ctx: SeoHeadContext) {
     }
   }
 
-  // Keep the managed title template, canonical URLs, crawling settings and
-  // structured data. Supply the extra image tags only for our own JPEGs.
-  const head = seoHead(ctx, config)
+  return { config, product }
+}
+
+// Provide dimensions only for the JPEGs produced for this storefront.
+export function addCardDetails(
+  head: ReturnType<typeof seoHead>,
+  { config, product }: ReturnType<typeof storefrontConfig>,
+) {
   const type = head.meta.find((tag) => tag.property === 'og:type')
   if (product && type) type.content = 'product'
   const image = head.meta.find((tag) => tag.property === 'og:image')?.content
@@ -57,5 +62,4 @@ export function storefrontHead(ctx: SeoHeadContext) {
       { name: 'twitter:image:alt', content: config.imageAlt },
     )
   }
-  return head
 }
