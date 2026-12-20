@@ -6,16 +6,25 @@
 import type { SeoConfig } from '@/lib/monstarx/seo'
 
 export const seo: SeoConfig = {
-  "siteUrl": "",
-  "siteName": "vadakkuraanfoods",
-  "defaultTitle": "Vadakkuraan Foods — Old grains. New favourites.",
-  "titleTemplate": "%s · vadakkuraanfoods",
-  "defaultDescription": "Discover homemade millet noodles, traditional rice semiya and laddu from Vadakkuraan Foods. Contact us for current varieties, prices and courier details.",
-  "keywords": [],
-  "locale": "en",
-  "themeColor": "",
-  "image": null,
-  "imageAlt": "",
+  "siteUrl": "https://vadakkuraan-foods.monstarx.app",
+  "siteName": "Vadakkuraan Foods",
+  "defaultTitle": "Vadakkuraan Foods | Millet & Rice Noodles, Semiya and Pasta",
+  "titleTemplate": "%s | Vadakkuraan Foods",
+  "defaultDescription": "Explore 18 varieties of noodles, semiya and pasta made in Thanjavur with traditional rice and millets. Choose your favourites and enquire on WhatsApp.",
+  "keywords": [
+    "Vadakkuraan Foods",
+    "millet noodles",
+    "traditional rice noodles",
+    "millet semiya",
+    "rice pasta",
+    "Kambu Semiya",
+    "Poongar Rice Noodles",
+    "Thanjavur"
+  ],
+  "locale": "en-IN",
+  "themeColor": "#203f29",
+  "image": "https://cdn.jsdelivr.net/gh/Vinoth-monstar/vadakkuraan-foods@c7a13b7e9c66b09099ba991a46b6eb6eb375ce2a/public/social/vadakkuraan-foods.jpg",
+  "imageAlt": "Vadakkuraan Foods packs of Poongar Rice Noodles, Kambu Semiya and Thuyamalli Murungai Pasta.",
   "twitterSite": "",
   "twitterCard": "summary_large_image",
   "indexable": false,
@@ -36,13 +45,15 @@ export const seo: SeoConfig = {
     "notes": ""
   },
   "organization": {
-    "name": "vadakkuraanfoods",
+    "name": "Vadakkuraan Foods",
     "type": "Organization",
     "logo": null,
-    "sameAs": [],
-    "email": "",
-    "phone": "",
-    "address": ""
+    "sameAs": [
+      "https://www.instagram.com/vadakkuraanfoods/"
+    ],
+    "email": "vadakkuraanfoods@gmail.com",
+    "phone": "+919047789345",
+    "address": "Thanjavur, Tamil Nadu, India"
   },
   "verification": {
     "google": "",
@@ -54,14 +65,15 @@ export const seo: SeoConfig = {
   "pages": [
     {
       "path": "/",
-      "title": "Homemade Noodles & Semiya",
-      "description": "Traditional grains for your everyday table. Explore Vadakkuraan Foods’ homemade noodles, semiya and laddu, and get in touch to order.",
-      "summary": "Vadakkuraan Foods makes homemade noodles and semiya with millets and traditional rice. Explore the food, watch kitchen films and contact the business through its Instagram profile or published ordering phone number."
+      "title": "Millet & Rice Noodles, Semiya and Pasta",
+      "description": "Explore 18 varieties of noodles, semiya and pasta made in Thanjavur with traditional rice and millets. Choose your favourites and enquire on WhatsApp.",
+      "summary": "Vadakkuraan Foods makes 18 varieties of noodles, semiya and pasta in Thanjavur, Tamil Nadu, using traditional rice and millets. Customers can select packs and contact the team on WhatsApp to confirm prices, availability and delivery."
     },
     {
       "path": "/kitchen",
-      "title": "Kitchen Films & Family Favourites",
-      "description": "Watch Vadakkuraan Foods’ kitchen films, explore traditional grains and discover noodles, semiya and laddu. Get in touch for current varieties and prices.",
+      "title": "Inside Our Kitchen",
+      "description": "Watch our Thanjavur team rinse and sift grains, press noodles and serve family favourites in 11 short films from the Vadakkuraan Foods kitchen.",
+      "image": "https://cdn.jsdelivr.net/gh/Vinoth-monstar/vadakkuraan-foods@c7a13b7e9c66b09099ba991a46b6eb6eb375ce2a/public/social/kitchen.jpg",
       "summary": "Explore eleven Vadakkuraan Foods films about noodles, semiya, laddu and family moments. Seven films play on the website; four open on Instagram. Contact the business to confirm current products, prices and courier arrangements."
     },
     {
