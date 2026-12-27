@@ -1,53 +1,39 @@
 import { mediaUrl } from '@/lib/storefront-assets'
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, MessageCircle, Plus } from 'lucide-react'
 import { contact, featured } from '@/lib/catalogue'
+import { homeQuestions, type StorefrontQuestion } from '@/lib/storefront-faq'
 import { useOrders } from './ordering-guide'
 
-const questions = [
-  {
-    id: 'buy',
-    question: 'How do I place an order?',
-    answer:
-      'Add the packs you like to your enquiry and check the quantities. Open the WhatsApp draft and send it when you’re ready. We’ll confirm prices, availability and payment details.',
-    action: 'Open order enquiry',
-    mode: 'retail',
-  },
-  {
-    id: 'delivery',
-    question: 'Do you deliver to my area?',
-    answer:
-      'Share your six-digit PIN code so we can check delivery time and courier charges. If you’re outside India, tell us your city and country and we’ll check what’s possible.',
-    action: 'Check delivery on WhatsApp',
-    message: 'Vanakkam! Could you confirm delivery availability, timing and courier charges for my location?',
-  },
-  {
-    id: 'allergens',
-    question: 'Where can I check for allergens?',
-    answer:
-      'Check the ingredient and allergen information on the current pack. Some of our products contain wheat. If you have a food allergy, ask us for the latest label before you order.',
-    action: 'Request a pack label',
-    message:
-      'Vanakkam! I’d like to check the ingredients and allergen information. Could you share the latest pack label?',
-  },
-  {
-    id: 'laddus',
-    question: 'Can I order laddus too?',
-    answer:
-      'Yes, we also make rice and millet laddus. Ask us which varieties are available this week and we’ll share the pack sizes and prices.',
-    action: 'Ask about laddus',
-    message:
-      'Vanakkam! Which rice or millet laddus are available this week? Please share the pack sizes and prices.',
-  },
-  {
-    id: 'bulk',
-    question: 'Can I buy in bulk for my shop?',
-    answer:
-      'Tell our Thanjavur team where your shop is and which products you’re interested in. We’ll share wholesale prices, case sizes and delivery options.',
-    action: 'Make a wholesale enquiry',
-    mode: 'trade',
-  },
-] as const
+export function FaqAction({ action }: { action: StorefrontQuestion['action'] }) {
+  const { show } = useOrders()
+  if (!action) return null
+  const content = (
+    <>
+      {action.label} <ArrowUpRight size={16} aria-hidden="true" />
+    </>
+  )
+  if ('enquiry' in action) {
+    return (
+      <button type="button" className="faq-action" onClick={() => show(action.enquiry)}>
+        {content}
+      </button>
+    )
+  }
+  if ('product' in action) {
+    return (
+      <Link className="faq-action" to="/products/$slug" params={{ slug: action.product }}>
+        {content}
+      </Link>
+    )
+  }
+  return (
+    <a className="faq-action" target="_blank" rel="noreferrer" href={contact.whatsapp(action.message)}>
+      {content}
+    </a>
+  )
+}
 
 function PackParcel() {
   return (
@@ -129,7 +115,6 @@ function PackParcel() {
 export function OrderFaq() {
   const [open, setOpen] = useState<string | null>('buy')
   const group = useRef<HTMLElement>(null)
-  const { show } = useOrders()
 
   useEffect(() => {
     const section = group.current!
@@ -157,7 +142,7 @@ export function OrderFaq() {
   }, [])
 
   function navigate(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-    const end = questions.length - 1
+    const end = homeQuestions.length - 1
     let next: number
     switch (event.key) {
       case 'ArrowDown':
@@ -176,7 +161,7 @@ export function OrderFaq() {
         return
     }
     event.preventDefault()
-    group.current?.querySelector<HTMLButtonElement>('#question-' + questions[next].id)?.focus()
+    group.current?.querySelector<HTMLButtonElement>('#question-' + homeQuestions[next].id)?.focus()
   }
 
   return (
@@ -188,7 +173,7 @@ export function OrderFaq() {
         <PackParcel />
       </div>
       <div className="faq-list">
-        {questions.map((item, i) => {
+        {homeQuestions.map((item, i) => {
           const selected = open === item.id
           const buttonId = 'question-' + item.id
           const answerId = 'answer-' + item.id
@@ -218,29 +203,16 @@ export function OrderFaq() {
               >
                 <div>
                   <p>{item.answer}</p>
-                  {'mode' in item ? (
-                    <button className="faq-action" onClick={() => show(item.mode)}>
-                      {item.action}
-                      <ArrowUpRight size={16} />
-                    </button>
-                  ) : (
-                    <a
-                      className="faq-action"
-                      target="_blank"
-                      rel="noreferrer"
-                      href={contact.whatsapp(item.message)}
-                    >
-                      {item.action}
-                      <ArrowUpRight size={16} />
-                    </a>
-                  )}
+                  <FaqAction action={item.action} />
                 </div>
               </div>
             </div>
           )
         })}
         <div className="faq-help">
-          <p>Still have a question?</p>
+          <Link to="/faq">
+            View all product FAQs <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
           <a
             href={contact.whatsapp('Vanakkam! I have a question about Vadakkuraan Foods.')}
             target="_blank"

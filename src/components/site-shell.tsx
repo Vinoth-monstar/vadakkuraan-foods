@@ -115,9 +115,7 @@ export function SiteFooter() {
           </Link>
         </div>
         <div>
-          <Link to="/" hash="faq">
-            Before you order
-          </Link>
+          <Link to="/faq">Product FAQs</Link>
           <button onClick={() => show()}>Order enquiry</button>
           <button onClick={() => show('trade')}>Wholesale</button>
           <a href={business.action} target="_blank" rel="noreferrer">

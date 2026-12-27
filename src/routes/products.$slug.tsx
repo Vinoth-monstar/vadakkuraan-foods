@@ -85,39 +85,54 @@ function ProductDetails({ item }: { item: Product }) {
             </button>
           </div>
           <p className="detail-note">We’ll confirm prices, availability and courier charges with you.</p>
-          {label ? (
-            <>
-              <details open>
-                <summary>
-                  Ingredients & allergens <Plus />
-                </summary>
-                <p>
-                  {label.ingredients} <strong>Contains wheat.</strong> Check the current pack before use.
-                </p>
-              </details>
-              <details>
-                <summary>
-                  How to cook <Plus />
-                </summary>
-                <ol>
-                  {label.instructions.map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-                </ol>
-              </details>
-            </>
-          ) : (
-            <div className="label-request">
-              <strong>Ingredients & allergens</strong>
-              <p>
-                Some products contain wheat. Ask for the current pack size, ingredients and cooking directions
-                before ordering.
-              </p>
-              <a className="text-link" href={contact.whatsapp(question)} target="_blank" rel="noreferrer">
-                Request the pack label <ArrowUpRight size={16} />
-              </a>
-            </div>
-          )}
+          <section className="product-questions" id="product-questions" aria-labelledby="product-questions-title">
+            <h2 id="product-questions-title">Product questions</h2>
+            {label ? (
+              <>
+                <details open>
+                  <summary>
+                    <span>What are the ingredients in {item.name}?</span> <Plus aria-hidden="true" />
+                  </summary>
+                  <p>
+                    {label.ingredients} <strong>Contains wheat.</strong> Read the current pack for complete
+                    allergen information{item.category === 'Noodles' ? ', including the enclosed masala' : ''}.
+                  </p>
+                </details>
+                <details>
+                  <summary>
+                    <span>How do I cook {item.name}?</span> <Plus aria-hidden="true" />
+                  </summary>
+                  <ol>
+                    {label.instructions.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ol>
+                </details>
+              </>
+            ) : (
+              <>
+                <details open>
+                  <summary>
+                    <span>Which grain is featured in {item.name}?</span> <Plus aria-hidden="true" />
+                  </summary>
+                  <p>This pasta features {item.info.name}.</p>
+                </details>
+                <details open>
+                  <summary>
+                    <span>Where can I check the ingredients and cooking directions?</span> <Plus aria-hidden="true" />
+                  </summary>
+                  <p>
+                    Ask us for the current pack label to confirm ingredients, allergens, pack weight and cooking directions.
+                    {' '}
+                    <a className="text-link" href={contact.whatsapp(question)} target="_blank" rel="noreferrer">
+                      Request the pack label <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  </p>
+                </details>
+              </>
+            )}
+            <Link to="/faq" className="text-link">See all product FAQs <ArrowUpRight size={16} aria-hidden="true" /></Link>
+          </section>
         </div>
       </div>
       <section className="related">

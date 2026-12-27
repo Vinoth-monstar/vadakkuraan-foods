@@ -23,24 +23,28 @@ export type Grain = keyof typeof grains
 export const grainNames = Object.keys(grains) as Grain[]
 
 type Label = { weight?: string; ingredients: string; instructions: string[] }
+export const noodleInstructions = [
+  'For 100 g of noodles, bring 500 ml of water to a rolling boil. Add salt to taste and a teaspoon of cooking oil.',
+  'Cook the noodles for 5 minutes. Drain and rinse under cold water.',
+  'Sauté chopped onion, tomato and your choice of vegetables. Stir in the enclosed masala, then toss with the cooked noodles.',
+]
+
+export const semiyaInstructions = [
+  'Soak 150 g of semiya in salted water for 2 minutes. Drain well and steam for 5–7 minutes.',
+  'For upma, temper mustard seeds, black gram and bengal gram in oil with onion, green chilli and curry leaves. Add salt, toss with the steamed semiya and sauté for 2–3 minutes.',
+  'For sweet semiya, toss the steamed semiya with grated coconut, sugar or country sugar, and a pinch of cardamom.',
+]
+
 const noodleLabel = (grainIngredients: string, weight?: string): Label => ({
   weight,
   ingredients: grainIngredients + ', wheat flour, guar gum and water.',
-  instructions: [
-    'For 100 g of noodles, bring 500 ml of water to a rolling boil. Add salt to taste and a teaspoon of cooking oil.',
-    'Cook the noodles for 5 minutes. Drain and rinse under cold water.',
-    'Sauté chopped onion, tomato and your choice of vegetables. Stir in the enclosed masala, then toss with the cooked noodles.',
-  ],
+  instructions: noodleInstructions,
 })
 
 const semiyaLabel = (grainIngredients: string, weight?: string): Label => ({
   weight,
   ingredients: grainIngredients + ', wheat flour, guar gum and water.',
-  instructions: [
-    'Soak 150 g of semiya in salted water for 2 minutes. Drain well and steam for 5–7 minutes.',
-    'For upma, temper mustard seeds, black gram and bengal gram in oil with onion, green chilli and curry leaves. Add salt, toss with the steamed semiya and sauté for 2–3 minutes.',
-    'For sweet semiya, toss the steamed semiya with grated coconut, sugar or country sugar, and a pinch of cardamom.',
-  ],
+  instructions: semiyaInstructions,
 })
 
 // Only transcribe weights, directions and ingredients for packs with matching back labels.

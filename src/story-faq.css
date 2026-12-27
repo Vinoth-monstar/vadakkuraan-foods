@@ -132,6 +132,122 @@
 }
 
 /* Order questions */
+.faq-guide {
+  padding-block: clamp(42px, 7vw, 96px);
+}
+.faq-guide-header {
+  max-width: 850px;
+  margin-bottom: clamp(34px, 5vw, 68px);
+}
+.faq-guide-header h1 {
+  font-size: clamp(52px, 8.6vw, 116px);
+  line-height: 0.92;
+}
+.faq-guide-header p {
+  max-width: 48ch;
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.6;
+}
+.faq-guide-layout {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  gap: clamp(24px, 6vw, 88px);
+}
+.faq-guide-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+  gap: 12px;
+  border-top: 1px solid var(--rule);
+  padding-top: 17px;
+  font-weight: 650;
+}
+.faq-guide-nav a {
+  padding-block: 4px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.faq-guide-section,
+.product-questions {
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+.faq-guide-section + .faq-guide-section {
+  margin-top: clamp(36px, 5vw, 72px);
+}
+.faq-guide-section h2.display {
+  margin-bottom: 18px;
+  font-size: clamp(34px, 4.6vw, 63px);
+}
+.faq-guide-question {
+  border-bottom: 1px solid var(--rule);
+  scroll-margin-top: calc(var(--header) + 16px);
+}
+.faq-guide-question:first-of-type {
+  border-top: 1px solid var(--rule);
+}
+.faq-guide-question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 16px;
+  font-weight: 650;
+  list-style: none;
+  cursor: pointer;
+}
+.faq-guide-question summary svg,
+.product-questions summary svg {
+  flex: none;
+  width: 20px;
+}
+.faq-guide-answer {
+  padding-bottom: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.faq-guide-answer p {
+  max-width: 62ch;
+}
+.faq-product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 24px;
+}
+.faq-product-list h3,
+.product-questions h2 {
+  font-weight: 700;
+}
+.faq-product-list ul {
+  margin-top: 8px;
+}
+.faq-product-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-block: 5px;
+}
+.faq-product-list a:hover,
+.faq-guide-nav a:hover {
+  text-decoration-thickness: 2px;
+}
+.product-questions h2 {
+  margin-block: 20px 12px;
+}
+.product-questions > .text-link {
+  margin-top: 15px;
+}
+.product-questions ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+@media (max-width: 760px) {
+  .faq-guide-layout {
+    grid-template-columns: 1fr;
+  }
+}
 .order-faq {
   --umber: #923d2b;
   display: grid;
