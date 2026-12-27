@@ -69,7 +69,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
   const message = [
     'Vanakkam Vadakkuraan Foods!',
     'Please confirm prices and availability for',
-    ...items.map((p) => basket[p.id] + ' × ' + p.name + (p.label ? ' (' + p.label.weight + ')' : '')),
+    ...items.map((p) => basket[p.id] + ' × ' + p.name + (p.label?.weight ? ' (' + p.label.weight + ')' : '')),
     pin ? 'Delivery PIN ' + pin : '',
     note.trim(),
     'Please include pack sizes, courier charges and payment details. Thank you!',
@@ -140,7 +140,7 @@ export function OrderProvider({ children }: { children: ReactNode }) {
                         <img src={p.small} alt="" data-tone={p.info.tone} />
                         <div>
                           <strong>{p.name}</strong>
-                          {p.label && <small>{p.label.weight}</small>}
+                          {p.label?.weight && <small>{p.label.weight}</small>}
                           <Quantity
                             label={p.name}
                             value={basket[p.id]}

@@ -73,7 +73,7 @@ function ProductDetails({ item }: { item: Product }) {
           <h1 className="display">{item.name}</h1>
           <p lang="ta">{item.tamil}</p>
           <p>{item.serving}</p>
-          {label && (
+          {label?.weight && (
             <p className="label-notice">
               {label.weight} per pack <span>Contains wheat</span>
             </p>

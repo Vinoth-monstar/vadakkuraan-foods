@@ -6,7 +6,7 @@ const [fontSheet] = Object.values(
 const cdn = 'https://cdn.jsdelivr.net'
 const mediaRoot = fontSheet
   ? ''
-  : cdn + '/gh/Vinoth-monstar/vadakkuraan-foods@ed1cc98400af8f516c0134afd97faeb72bda73ac/public'
+  : cdn + '/gh/Vinoth-monstar/vadakkuraan-foods@f1781b82d1edf8faf73c497d232e694075493631/public'
 
 export const mediaUrl = (path: string) => mediaRoot + path
 

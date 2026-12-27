@@ -22,31 +22,45 @@ export const grains = {
 export type Grain = keyof typeof grains
 export const grainNames = Object.keys(grains) as Grain[]
 
-type Label = { weight: string; ingredients: string; instructions: string[] }
-const noodleLabel = (flour: string): Label => ({
-  weight: '100 g',
-  ingredients: 'Wheat flour, ' + flour + ', guar gum and water.',
+type Label = { weight?: string; ingredients: string; instructions: string[] }
+const noodleLabel = (grainIngredients: string, weight?: string): Label => ({
+  weight,
+  ingredients: grainIngredients + ', wheat flour, guar gum and water.',
   instructions: [
-    'Bring 500 ml of water to a boil. Add salt and a teaspoon of oil.',
-    'Add the 100 g pack of noodles and cook for 15 minutes.',
-    'Drain, rinse with cold water and toss with sautéed vegetables and the included masala.',
+    'For 100 g of noodles, bring 500 ml of water to a rolling boil. Add salt to taste and a teaspoon of cooking oil.',
+    'Cook the noodles for 5 minutes. Drain and rinse under cold water.',
+    'Sauté chopped onion, tomato and your choice of vegetables. Stir in the enclosed masala, then toss with the cooked noodles.',
+  ],
+})
+
+const semiyaLabel = (grainIngredients: string, weight?: string): Label => ({
+  weight,
+  ingredients: grainIngredients + ', wheat flour, guar gum and water.',
+  instructions: [
+    'Soak 150 g of semiya in salted water for 2 minutes. Drain well and steam for 5–7 minutes.',
+    'For upma, temper mustard seeds, black gram and bengal gram in oil with onion, green chilli and curry leaves. Add salt, toss with the steamed semiya and sauté for 2–3 minutes.',
+    'For sweet semiya, toss the steamed semiya with grated coconut, sugar or country sugar, and a pinch of cardamom.',
   ],
 })
 
 // Only transcribe weights, directions and ingredients for packs with matching back labels.
 const labels: Partial<Record<number, Label>> = {
-  17: noodleLabel('barnyard millet flour'),
-  3: noodleLabel('black rice flour'),
-  7: noodleLabel('Kullakar rice flour'),
-  31: {
-    weight: '150 g',
-    ingredients: 'Wheat flour, Thooyamalli rice flour, guar gum, moringa leaf powder and water.',
-    instructions: [
-      'Soak the semiya in water for 2 minutes, then drain.',
-      'Steam for 5–7 minutes.',
-      'Toss with your seasoning and vegetables for another 2–3 minutes.',
-    ],
-  },
+  1: noodleLabel('Rathasali flour'),
+  3: noodleLabel('Black rice flour', '100 g'),
+  5: noodleLabel('Thooyamalli rice flour, moringa leaf powder'),
+  7: noodleLabel('Kullakar rice flour', '100 g'),
+  15: noodleLabel('Poongar rice flour'),
+  17: noodleLabel('Barnyard millet flour', '100 g'),
+  27: noodleLabel('Kodo millet flour'),
+  29: semiyaLabel('Finger millet flour (ragi)', '150 g'),
+  31: semiyaLabel('Thooyamalli rice flour, moringa leaf powder', '150 g'),
+  33: semiyaLabel('Rathasali rice flour'),
+  35: semiyaLabel('Kodo millet flour', '150 g'),
+  37: semiyaLabel('Poongar rice flour', '150 g'),
+  46: semiyaLabel('Kullakar rice flour'),
+  48: semiyaLabel('Barnyard millet flour', '150 g'),
+  50: semiyaLabel('Black rice flour', '150 g'),
+  52: semiyaLabel('Pearl millet flour', '150 g'),
 }
 
 function pack(id: number, grain: Grain, category: Category, serving: string) {
