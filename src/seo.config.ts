@@ -89,6 +89,9 @@ export const seo: SeoConfig = {
       "summary": "Vadakkuraan Foods makes 18 varieties of noodles, semiya and pasta in Thanjavur, Tamil Nadu, using traditional rice and millets. Customers can select packs and contact the team on WhatsApp to confirm prices, availability and delivery."
     },
     {
+      "path": "/faq"
+    },
+    {
       "path": "/kitchen",
       "title": "Inside Our Kitchen",
       "description": "Watch our Thanjavur team rinse and sift grains, press noodles and serve family favourites in 11 short films from the Vadakkuraan Foods kitchen.",
@@ -110,6 +113,7 @@ export const seo: SeoConfig = {
   ],
   "paths": [
     "/",
+    "/faq",
     "/kitchen",
     "/llms.txt",
     "/products/$slug",
