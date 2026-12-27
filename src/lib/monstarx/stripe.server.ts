@@ -27,13 +27,15 @@ export interface StripeRequestOptions {
   method?: 'GET' | 'POST' | 'DELETE'
   /** Stripe form fields, including bracket notation such as line_items[0][price]. */
   params?: Readonly<Record<string, string>> | URLSearchParams
-  /** Required for every mutation. Reuse the persisted key and identical parameters on recovery. */
+  /** Required for every mutation except a link to Stripe's billing page. Reuse the persisted key and identical parameters on recovery. */
   idempotencyKey?: string
   /** Bounds headers AND response body, defaults to 15 seconds, maximum 60 seconds. */
   timeoutMs?: number
 }
 
 const MAX_BODY_BYTES = 1024 * 1024
+/** Where a customer changes their card, sees invoices or cancels. A POST here only makes a link to it. */
+const BILLING_PAGE = '/v1/billing_portal/sessions'
 
 /** Fixed Stripe origin, bounded I/O, no SDK/Node dependency, and no automatic retries. */
 export async function stripeRequest<T = unknown>(path: string, options: StripeRequestOptions = {}): Promise<T> {
@@ -49,13 +51,16 @@ export async function stripeRequest<T = unknown>(path: string, options: StripeRe
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0 || timeoutMs > 60_000) {
     throw new StripeRequestError('invalid_request', 'not_sent', 'Stripe timeout must be greater than zero and at most 60000 ms.')
   }
-  if (mutation && (!options.idempotencyKey || !/^[\x21-\x7e]{1,255}$/.test(options.idempotencyKey))) {
+  // A link to the billing page changes nothing and every visit needs a new one, so a key the app left out is made here.
+  // Anything else needs the app's own: a new key on a retry could charge, refund or cancel twice.
+  const idempotencyKey = options.idempotencyKey ?? (method === 'POST' && path === BILLING_PAGE ? crypto.randomUUID() : undefined)
+  if (mutation && (!idempotencyKey || !/^[\x21-\x7e]{1,255}$/.test(idempotencyKey))) {
     throw new StripeRequestError('invalid_request', 'not_sent', 'Persist and supply a valid idempotency key before a Stripe mutation.')
   }
   const params = new URLSearchParams(options.params)
   const headers: Record<string, string> = { authorization: `Bearer ${secret}` }
   if (mutation) {
-    headers['idempotency-key'] = options.idempotencyKey!
+    headers['idempotency-key'] = idempotencyKey!
     headers['content-type'] = 'application/x-www-form-urlencoded'
   }
   const outcome = mutation ? 'unknown' : 'read_only'
@@ -76,7 +81,9 @@ export async function stripeRequest<T = unknown>(path: string, options: StripeRe
     try {
       const query = !mutation && params.size ? `?${params}` : ''
       const response = await fetch(`https://api.stripe.com${path}${query}`, {
-        method, headers, signal: controller.signal, redirect: 'error',
+        // Published apps run on Cloudflare Workers, which throws on redirect: 'error' and sends nothing.
+        // Manual does not follow a redirect either, so the key only ever goes to Stripe. The 3xx is refused below.
+        method, headers, signal: controller.signal, redirect: 'manual',
         ...(mutation ? { body: params.toString() } : {}),
       })
       reader = response.body?.getReader()
@@ -98,7 +105,8 @@ export async function stripeRequest<T = unknown>(path: string, options: StripeRe
       const safeRequestId = requestId && /^req_[a-zA-Z0-9]{1,100}$/.test(requestId) ? requestId : undefined
       if (!response.ok) {
         // Provider messages can contain submitted customer data. Keep only status and a safe request ID.
-        const uncertain = response.status >= 500 || response.status === 409
+        // Like a server error, a redirect does not say whether the change was made.
+        const uncertain = response.status < 400 || response.status >= 500 || response.status === 409
         throw new StripeRequestError('provider', mutation ? uncertain ? 'unknown' : 'rejected' : 'read_only',
           `Stripe refused the request (HTTP ${response.status}).${mutation && uncertain ? ' Check the existing session before retrying.' : ''}`,
           response.status, safeRequestId)

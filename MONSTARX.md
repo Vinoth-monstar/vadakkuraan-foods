@@ -173,6 +173,10 @@ an existing session. Their `CheckoutSessionState` result has `state`, `providerS
 mismatched session. For custom Stripe domains, `allowedCheckoutHosts` is an explicit trusted server configuration,
 never a hostname supplied by a user or derived from the returned URL.
 
+For hosted Checkout, omit `payment_method_types` and use Stripe's configured payment methods.
+For a test-only payment flow, see **Main and Testing** below. Confirm payment from the saved
+session on the server even when the browser returns to the success page.
+
 Persist one order/attempt, its stable idempotency key and the exact Stripe request parameters **before** the first
 mutation. Authorize the account's ownership of the order before creating, retrieving or returning any session. Save
 the returned session ID before returning its URL. Keep that ID/key when a request is uncertain: a timeout or lost
@@ -180,6 +184,13 @@ response may have succeeded. Never create a new attempt or key merely because th
 session first; if creation returned no ID, recover using the same persisted key and identical parameters while the
 key is still within Stripe's retention window. Keys may be pruned after 24 hours; older uncertain attempts need
 provider reconciliation rather than blind replay. The helpers do not retry automatically.
+
+To let customers change their card, see invoices or cancel, open Stripe's billing page. In a server function, call
+`stripeRequest<{ url: string }>('/v1/billing_portal/sessions', { method: 'POST', params: { customer, return_url } })`
+with the `customer` saved for the signed-in account, never one sent by the browser. Ask for a new link on every press
+and do not store it: this is the only change that needs no `idempotencyKey`. In the browser `useAction` fits; pass the
+`url` to `handoffCheckout(url)` and render the `link` it returns. The owner must first save their customer portal
+settings in Stripe, or Stripe refuses the request.
 
 Reconcile on the billing page's loader, before Resume, after returning from Stripe and when the pending page regains
 focus. An expired result has no Resume URL. Only a provider-confirmed expired session has `canStartNewAttempt: true`;
@@ -1030,6 +1041,37 @@ MonstarX supplies a TanStack Start/Nitro build configuration for this app's Verc
   `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` and `MONSTARX_CF_RESOURCES` when a Cloudflare account is
   connected. The helpers above use them: never read, print or replace them yourself. Names starting with
   `MONSTARX_`, `BETTER_AUTH_` or `CLOUDFLARE_` are reserved.
+
+## Main and Testing
+
+The same code can run in both environments after a change is applied. Check the environment inside
+the server handler on every Testing-only action, including receipt tests. Keep the normal user and
+ownership checks. Return only the booleans needed to show or hide controls.
+
+```ts
+const isTesting = process.env.MONSTARX_TESTING === '1'
+const stripeSandbox = process.env.STRIPE_MODE === 'sandbox'
+```
+
+These two flags are safe to read on the server. Main also has a preview. `MONSTARX_PREVIEW`,
+`NODE_ENV`, `APP_ENV`, the hostname and key prefixes cannot identify Testing. With the Testing flag
+absent, hide Testing-only controls and refuse their actions on the server.
+
+Testing has separate data and secrets. Managed emails are recorded without delivery. Stripe runs in
+sandbox mode even before a test key is configured. Main can use sandbox mode too. Check
+`Boolean(process.env.STRIPE_SECRET_KEY)` separately on the server. Never gate checkout by parsing
+key prefixes. Stripe sandbox keys include `sk_test_`, `rk_test_` and temporary `rkcs_test_` keys.
+Verify the payment with the managed helper.
+
+In Testing, connector cards and the Cloud tab are unavailable. Have the owner add a sandbox
+`STRIPE_SECRET_KEY` in **Manage → Backend → Secrets** and choose **Apply to preview**.
+Testing supplies `STRIPE_MODE` automatically and rejects live keys.
+Never fall back to Main credentials. Distinguish a local simulation from a payment confirmed by Stripe.
+
+For **Apply to Main**, put required columns in the initial `CREATE TABLE`. Use simple column
+definitions and ordinary indexes on new tables. For a later optional column, use one new migration
+containing just `ALTER TABLE tablename ADD COLUMN columnname TEXT` (or another supported SQLite type).
+Leave off constraints and defaults. Keep sample records and data changes out of Testing migrations.
 
 ## The preview, and what your tools can see
 
