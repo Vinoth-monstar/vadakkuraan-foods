@@ -1,6 +1,8 @@
 import { products, type Product } from './catalogue'
 import {
   absoluteUrl,
+  appPagePaths,
+  llmsTxt,
   seoConfig,
   type seoHead,
   type SeoHeadContext,
@@ -93,4 +95,18 @@ export function addStorefrontHeadDetails(
       }),
     })
   }
+}
+
+export function storefrontLlmsTxt() {
+  const catalogue = products.map((item) => ({
+    ...productPage(item, '/products/' + item.slug),
+    summary: item.label
+      ? item.label.ingredients + ' Contains wheat. See the product page for cooking instructions and the current pack label.'
+      : 'Rice pasta. Contact Vadakkuraan Foods for the current pack label, ingredients and cooking directions.',
+  }))
+  const entries = [{ ...seoConfig.pages.find((entry) => entry.path === faqPage.path), ...faqPage }, ...catalogue]
+  const customPaths = new Set(entries.map((page) => page.path))
+  const paths = [...new Set([...appPagePaths(), ...entries.map((page) => page.path)])]
+  const pages = [...entries, ...seoConfig.pages.filter((page) => !customPaths.has(page.path))]
+  return llmsTxt(paths, { ...seoConfig, pages })
 }
