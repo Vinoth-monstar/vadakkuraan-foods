@@ -7,7 +7,7 @@ export const Route = createFileRoute('/sitemap.xml')({
     handlers: {
       GET: () => {
         if (!seoConfig.sitemap.enabled || !seoConfig.indexable) return new Response('Not found', { status: 404 })
-        return new Response(sitemapXml([...appPagePaths(), '/faq']), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } })
+        return new Response(sitemapXml(appPagePaths()), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=300' } })
       },
     },
   },
