@@ -33,7 +33,7 @@ export function SiteHeader() {
             Our grains
           </Link>
           <Link to="/kitchen">Kitchen</Link>
-          <Link to="/" hash="mission">
+          <Link to="/" hash="founder">
             Our story
           </Link>
           <button onClick={() => show('trade')}>Wholesale</button>

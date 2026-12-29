@@ -225,6 +225,36 @@ function WorldBowl() {
   )
 }
 
+export function FounderStory() {
+  return (
+    <section id="founder" className="founder-story" aria-labelledby="founder-title">
+      <div className="founder-layout page-width">
+        <figure className="founder-portrait">
+          <img
+            src={mediaUrl('/story/founder.jpeg')}
+            width={604}
+            height={810}
+            loading="lazy"
+            decoding="async"
+            alt="Black-and-white portrait of the founder"
+          />
+          <figcaption>Founder, Vadakkuraan Foods</figcaption>
+        </figure>
+        <div className="founder-copy">
+          <p className="eyebrow">Our story</p>
+          <h2 id="founder-title" className="display">
+            Our roots in <em>Thanjavur.</em>
+          </h2>
+          <p>
+            In our kitchen, kambu becomes semiya and Poongar rice becomes noodles.
+            These are the grains of Tamil Nadu, made for the meals we cook today.
+          </p>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export function MissionStory() {
   return (
     <section className="mission" id="mission" aria-labelledby="mission-title">
