@@ -1,19 +1,24 @@
-import { products, type Product } from './catalogue'
+import { contact, products, type Product } from './catalogue'
+import { registeredCompany } from './business'
 import {
   absoluteUrl,
   appPagePaths,
   llmsTxt,
   seoConfig,
+  sitemapXml,
   type seoHead,
   type SeoHeadContext,
   type SeoPageConfig,
 } from './monstarx/seo'
 import { faqPage } from './storefront-faq'
+import { mediaUrl } from './storefront-assets'
 
 // The native workspace syncs text only. Pin the cards to the same GitHub
 // revision as the home and kitchen images in the MonstarX sharing settings.
 const cards =
   'https://cdn.jsdelivr.net/gh/Vinoth-monstar/vadakkuraan-foods@c7a13b7e9c66b09099ba991a46b6eb6eb375ce2a/public/social/'
+
+const productPaths = products.map(({ slug }) => '/products/' + slug)
 
 function productPage(product: Product, path: string): SeoPageConfig {
   const bilingual = product.name + ' · ' + product.tamil
@@ -66,6 +71,18 @@ export function addStorefrontHeadDetails(
   head: ReturnType<typeof seoHead>,
   { config, product }: ReturnType<typeof storefrontConfig>,
 ) {
+  const organizationId = absoluteUrl('/', config) + '#organization'
+  const organization = head.scripts.find((script) => JSON.parse(script.children)['@type'] === 'Organization')
+  if (organization) {
+    organization.children = JSON.stringify({
+      ...JSON.parse(organization.children),
+      '@id': organizationId,
+      legalName: registeredCompany.name,
+      identifier: { '@type': 'PropertyValue', propertyID: 'CIN', value: registeredCompany.cin },
+      logo: absoluteUrl(config.organization.logo || mediaUrl('/brand.png'), config),
+      location: { '@type': 'Place', name: 'Registered office', address: registeredCompany.officeAddress },
+    })
+  }
   const type = head.meta.find((tag) => tag.property === 'og:type')
   if (product && type) type.content = 'product'
   const image = head.meta.find((tag) => tag.property === 'og:image')?.content
@@ -92,9 +109,26 @@ export function addStorefrontHeadDetails(
         image: absoluteUrl(product.image, config),
         description,
         brand: { '@type': 'Brand', name: config.siteName },
+        manufacturer: { '@id': organizationId },
+      }),
+    })
+    head.scripts.push({
+      type: 'application/ld+json',
+      children: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: absoluteUrl('/', config) },
+          { '@type': 'ListItem', position: 2, name: product.name, item: canonical },
+        ],
       }),
     })
   }
+}
+
+export function storefrontSitemap() {
+  // The platform helper uses today's date. We have no per-page modification dates.
+  return sitemapXml([...appPagePaths(), ...productPaths]).replace(/^    <lastmod>[^\n]*<\/lastmod>\n/gm, '')
 }
 
 export function storefrontLlmsTxt() {
@@ -108,5 +142,12 @@ export function storefrontLlmsTxt() {
   const customPaths = new Set(entries.map((page) => page.path))
   const paths = [...new Set([...appPagePaths(), ...entries.map((page) => page.path)])]
   const pages = [...entries, ...seoConfig.pages.filter((page) => !customPaths.has(page.path))]
-  return llmsTxt(paths, { ...seoConfig, pages })
+  const faq = [...new Map([...seoConfig.faq, ...faqPage.faq].map((entry) => [entry.q, entry])).values()]
+  const notes = [
+    seoConfig.llms.notes,
+    '## Business and ordering',
+    `${registeredCompany.name} makes traditional rice and millet noodles, semiya and pasta in Thanjavur, Tamil Nadu. Its name comes from Vadakkur, where its registered office is located.`,
+    `For current prices, stock, delivery and wholesale terms, contact Vadakkuraan Foods at ${contact.phone} or ${contact.email}. The website accepts enquiries; the team confirms orders directly.`,
+  ].filter(Boolean).join('\n\n')
+  return llmsTxt(paths, { ...seoConfig, pages, faq, llms: { ...seoConfig.llms, notes } })
 }

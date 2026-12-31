@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { HeadContent, Outlet, Scripts, createRootRoute, Link } from '@tanstack/react-router'
+import { HeadContent, Outlet, Scripts, createRootRoute, Link, useRouterState } from '@tanstack/react-router'
 import { seoConfig, seoHead } from '@/lib/monstarx/seo'
 import { addStorefrontHeadDetails, storefrontConfig } from '@/lib/storefront-seo'
 import { SiteHeader, SiteFooter } from '@/components/site-shell'
@@ -13,15 +13,7 @@ export const Route = createRootRoute({
     const page = storefrontConfig(ctx)
     const seo = seoHead(ctx, page.config)
     addStorefrontHeadDetails(seo, page)
-    return {
-      ...seo,
-      links: [
-        ...seo.links,
-        ...fontSheets.map((href) => ({ rel: 'stylesheet', href })),
-        { rel: 'stylesheet', href: appCss },
-        { rel: 'icon', href: '/grain.svg', type: 'image/svg+xml' },
-      ],
-    }
+    return seo
   },
   shellComponent: RootDocument,
   component: RootLayout,
@@ -29,10 +21,23 @@ export const Route = createRootRoute({
 })
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const missing = useRouterState({
+    select: (state) => state.matches.some((match) => match.status === 'notFound' || match._notFound),
+  })
   return (
     <html lang={seoConfig.locale || 'en'}>
       <head>
-        <HeadContent />
+        {missing ? (
+          <>
+            <meta charSet="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta name="robots" content="noindex, follow" />
+            <title>Page not found | Vadakkuraan Foods</title>
+          </>
+        ) : <HeadContent />}
+        {fontSheets.map((href) => <link key={href} rel="stylesheet" href={href} />)}
+        <link rel="stylesheet" href={appCss} />
+        <link rel="icon" href="/grain.svg" type="image/svg+xml" />
       </head>
       <body>
         {children}

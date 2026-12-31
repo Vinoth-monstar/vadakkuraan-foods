@@ -99,26 +99,14 @@ export const seo: SeoConfig = {
       "summary": "Explore eleven Vadakkuraan Foods films about noodles, semiya, laddu and family moments. Seven films play on the website; four open on Instagram. Contact the business to confirm current products, prices and courier arrangements."
     },
     {
-      "path": "/llms.txt"
-    },
-    {
       "path": "/products/$slug"
-    },
-    {
-      "path": "/robots.txt"
-    },
-    {
-      "path": "/sitemap.xml"
     }
   ],
   "paths": [
     "/",
     "/faq",
     "/kitchen",
-    "/llms.txt",
-    "/products/$slug",
-    "/robots.txt",
-    "/sitemap.xml"
+    "/products/$slug"
   ]
 }
 
