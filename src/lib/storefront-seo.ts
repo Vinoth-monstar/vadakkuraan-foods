@@ -15,8 +15,8 @@ import { mediaUrl } from './storefront-assets'
 
 // The native workspace syncs text only. Pin the cards to the same GitHub
 // revision as the home and kitchen images in the MonstarX sharing settings.
-const cards =
-  'https://cdn.jsdelivr.net/gh/Vinoth-monstar/vadakkuraan-foods@c7a13b7e9c66b09099ba991a46b6eb6eb375ce2a/public/social/'
+const cardSource = 'https://cdn.jsdelivr.net/gh/Vinoth-monstar/vadakkuraan-foods@'
+const cards = cardSource + 'c7a13b7e9c66b09099ba991a46b6eb6eb375ce2a/public/social/'
 
 const productPaths = products.map(({ slug }) => '/products/' + slug)
 
@@ -86,7 +86,9 @@ export function addStorefrontHeadDetails(
   const type = head.meta.find((tag) => tag.property === 'og:type')
   if (product && type) type.content = 'product'
   const image = head.meta.find((tag) => tag.property === 'og:image')?.content
-  if (image?.startsWith(cards)) {
+  const isHomepageCard =
+    image?.startsWith(cardSource) && image.endsWith('/public/social/vadakkuraan-foods-share.jpg')
+  if (image && (image.startsWith(cards) || isHomepageCard)) {
     head.meta.push(
       { property: 'og:image:secure_url', content: image },
       { property: 'og:image:type', content: 'image/jpeg' },
