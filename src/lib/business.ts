@@ -1,6 +1,13 @@
 import reference from './business-reference.json'
 import selection from '../business-selection.json'
 
+export const registeredCompany = {
+  name: 'Vadakkuraan Foods (OPC) Private Limited',
+  cin: 'U56290TN2026OPC192768',
+  officeAddress: 'No. 274A, SF No. 295/20, South Street, Vadakkur, Orattanad, Thanjavur 614902, Tamil Nadu, India',
+  udyamStatement: 'Udyam-registered micro enterprise · UDYAM-TN-22-0118956',
+}
+
 // The original reference and complete evidence remain untouched. All factual
 // contacts, media, dates and source links are projected from the selected input.
 export type BusinessPhoto = (typeof reference.photos)[number]

@@ -2,7 +2,7 @@ import { mediaUrl } from '@/lib/storefront-assets'
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Menu, Wheat, X } from 'lucide-react'
-import { business } from '@/lib/business'
+import { business, registeredCompany } from '@/lib/business'
 import { contact } from '@/lib/catalogue'
 import { useOrders } from './ordering-guide'
 
@@ -85,6 +85,7 @@ export function OrderSection() {
           <button className="button-dark" onClick={() => show('trade')}>
             Make a wholesale enquiry <ArrowUpRight size={18} />
           </button>
+          <small className="udyam-registration">{registeredCompany.udyamStatement}</small>
         </div>
       </div>
     </section>
@@ -94,13 +95,20 @@ export function OrderSection() {
 export function SiteFooter() {
   const { show } = useOrders()
   return (
-    <footer className="page-width footer">
+    <footer id="company-details" className="page-width footer">
       <div className="footer-links">
         <div>
           <Link to="/" className="brand">
             <img width="990" height="395" src={mediaUrl('/brand.png')} alt="Vadakkuraan Foods" />
           </Link>
-          <p>Thanjavur, Tamil Nadu, India</p>
+          <div className="registered-office">
+            <strong>{registeredCompany.name}</strong>
+            <p>CIN {registeredCompany.cin}</p>
+            <address>
+              <strong>Registered office</strong>
+              {registeredCompany.officeAddress}
+            </address>
+          </div>
         </div>
         <div>
           <Link to="/" hash="products">
@@ -123,12 +131,13 @@ export function SiteFooter() {
           </a>
         </div>
         <div>
+          <strong>Customer queries &amp; grievances</strong>
           <a href={contact.call}>{contact.phone}</a>
           <a href={'mailto:' + contact.email}>{contact.email}</a>
         </div>
       </div>
       <div className="fine-print">
-        <span>© {new Date().getFullYear()} Vadakkuraan Foods (OPC) Private Limited</span>
+        <span>© {new Date().getFullYear()} Vadakkuraan Foods</span>
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>

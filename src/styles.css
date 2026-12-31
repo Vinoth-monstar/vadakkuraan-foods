@@ -371,6 +371,30 @@ details[open] > summary svg {
 .trade-section .button-dark:hover {
   background: #ffe1b7;
 }
+.udyam-registration {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.trade-section .udyam-registration {
+  color: #f0d6a2;
+}
+.registered-office {
+  max-width: 35ch;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.registered-office address {
+  margin-top: 12px;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 500;
+}
+.registered-office address strong {
+  display: block;
+  color: var(--green);
+}
 .footer {
   padding-top: clamp(46px, 5vw, 86px);
 }

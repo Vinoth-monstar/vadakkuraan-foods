@@ -47,12 +47,39 @@
 .founder-copy .display em {
   display: block;
 }
-.founder-copy > p:last-child {
-  max-width: 39ch;
+.founder-copy > p:not(.eyebrow) {
+  max-width: 49ch;
   color: #eee8d8;
   font-size: clamp(16px, 1.3vw, 20px);
   line-height: 1.65;
   text-wrap: pretty;
+}
+.founder-copy > p + p {
+  margin-top: 0.7em;
+}
+.story-translation {
+  margin-top: 20px;
+  font-size: 15px;
+  text-align: start;
+}
+.story-translation summary {
+  display: list-item;
+  width: fit-content;
+  min-height: 36px;
+  padding-block: 7px;
+  color: #ffe4b2;
+  cursor: pointer;
+}
+.story-translation summary:focus-visible {
+  outline-color: #ffe4b2;
+}
+.story-translation h3 {
+  margin-top: 16px;
+  font-weight: 700;
+}
+.story-translation p {
+  margin-top: 10px;
+  line-height: 1.8;
 }
 @media (max-width: 620px) {
   .founder-layout {
@@ -76,6 +103,9 @@
   }
   .founder-copy .display em {
     display: inline;
+  }
+  .founder-copy > p:not(.eyebrow) {
+    text-align: start;
   }
 }
 
@@ -673,6 +703,10 @@
   .mission-message p {
     margin-top: 8px;
     line-height: 1.6;
+  }
+  .mission-copy > .story-translation {
+    width: min(100%, 480px);
+    margin-inline: auto;
   }
   .order-faq {
     grid-template-columns: 100%;

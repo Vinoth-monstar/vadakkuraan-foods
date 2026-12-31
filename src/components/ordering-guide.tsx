@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link } from '@tanstack/react-router'
 import { ArrowUpRight, Check, Copy, Mail, Minus, Phone, Plus, Trash2, X } from 'lucide-react'
-import { business } from '@/lib/business'
+import { business, registeredCompany } from '@/lib/business'
 import { contact, products, categories } from '@/lib/catalogue'
 import { copyText } from '@/lib/monstarx/clipboard'
 
@@ -250,6 +250,7 @@ function TradeEnquiry() {
   return (
     <>
       <p>Tell us what you’d like to stock. We’ll confirm case sizes, delivery coverage and trade terms.</p>
+      <small className="udyam-registration">{registeredCompany.udyamStatement}</small>
       <label>
         Business type
         <select value={type} onChange={(e) => setType(e.target.value)}>

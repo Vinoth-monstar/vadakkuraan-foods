@@ -241,14 +241,35 @@ export function FounderStory() {
           <figcaption>Founder, Vadakkuraan Foods</figcaption>
         </figure>
         <div className="founder-copy">
-          <p className="eyebrow">Our story</p>
+          <p className="eyebrow">Vadakkur, Tamil Nadu</p>
           <h2 id="founder-title" className="display">
-            Our roots in <em>Thanjavur.</em>
+            The story behind <em>Vadakkuraan.</em>
           </h2>
           <p>
-            In our kitchen, kambu becomes semiya and Poongar rice becomes noodles.
-            These are the grains of Tamil Nadu, made for the meals we cook today.
+            We named Vadakkuraan after Vadakkur, our home village in Tamil Nadu. In its kitchens,
+            our elders passed down recipes along with the knowledge of how to choose grains,
+            prepare them and preserve food. Our name honours the people who taught us.
           </p>
+          <p>
+            We carry that knowledge into our kitchen today. We make semiya with kambu and noodles
+            with Poongar rice, so the grains our elders cooked with still have a place at the table
+            on a busy evening.
+          </p>
+          <details className="story-translation" lang="ta">
+            <summary>எங்கள் கதையைத் தமிழில் படிக்க</summary>
+            <p>
+              எங்கள் சொந்த ஊரான வடக்கூரின் பெயரையே எங்கள் நிறுவனத்திற்குச் சூட்டினோம்.
+              எங்கள் ஊரில் எந்தத் தானியத்தை எப்படித் தேர்ந்தெடுப்பது, எப்படிச் சமைப்பது,
+              உணவை எப்படிப் பாதுகாப்பது என்பதையெல்லாம் எங்கள் முன்னோர்கள் தலைமுறை
+              தலைமுறையாகக் கற்றுத் தந்தார்கள். அவர்களுக்கு நாங்கள் செலுத்தும் நன்றியின்
+              அடையாளமே வடக்கூரான் என்ற பெயர்.
+            </p>
+            <p>
+              இன்று அந்த அறிவோடு கம்பில் சேமியாவும் பூங்கார் அரிசியில் நூடுல்ஸும் செய்கிறோம்.
+              வேலைகள் நிறைந்த நாளிலும் நம் முன்னோர்கள் சமைத்த தானியங்களுக்கு நம் உணவில்
+              இடம் இருக்க வேண்டும் என்பதே எங்கள் விருப்பம்.
+            </p>
+          </details>
         </div>
       </div>
     </section>
@@ -262,17 +283,18 @@ export function MissionStory() {
         <WorldBowl />
         <div className="mission-copy">
           <h2 className="display" id="mission-title">
-            A taste of home,
+            From Vadakkur
             <br />
-            <em>wherever you are.</em>
+            <em>to the world.</em>
           </h2>
           <div className="mission-message">
             <h3 className="eyebrow">
               <Sprout size={21} /> Our mission
             </h3>
             <p>
-              We turn traditional rice and millets into quick-cooking noodles, semiya and pasta. Our goal is
-              to make a healthier, home-cooked meal as convenient as fast food on a busy day.
+              We make Tamil Nadu’s traditional rice and millets easy to cook with today. We want to
+              keep village recipes and ways of preparing food in use, and to support the farmers
+              and rural communities who grow these grains.
             </p>
           </div>
           <div className="mission-message">
@@ -280,10 +302,29 @@ export function MissionStory() {
               <Sunrise size={21} /> Our vision
             </h3>
             <p>
-              We want Indian communities around the world to keep cooking with the grains they grew up with
-              and pass those familiar flavours on to the next generation.
+              We want the next generation, in Tamil Nadu and in Indian communities around the world,
+              to grow up knowing the taste of our native grains and spices, and to pass the recipes
+              they love on to their own children.
             </p>
           </div>
+          <details className="story-translation" lang="ta">
+            <summary>எங்கள் நோக்கங்களைத் தமிழில் படிக்க</summary>
+            <h3>எங்கள் பணி</h3>
+            <p>
+              தமிழகத்தின் பாரம்பரிய அரிசி வகைகளையும் சிறுதானியங்களையும் இன்றைய
+              சமையலில் எளிதாகப் பயன்படுத்த வழி செய்கிறோம். எங்கள் ஊரின் சமையல்
+              குறிப்புகளையும் உணவு தயாரிக்கும் முறைகளையும் தொடர்ந்து பயன்படுத்துவதும்,
+              இந்தத் தானியங்களை விளைவிக்கும் விவசாயிகளுக்கும் கிராம மக்களுக்கும்
+              துணை நிற்பதும் எங்கள் நோக்கம்.
+            </p>
+            <h3>எங்கள் தொலைநோக்கு</h3>
+            <p>
+              தமிழகத்திலும் உலகெங்கும் வாழும் இந்தியக் குடும்பங்களிலும் வளரும் குழந்தைகள்
+              நம் நாட்டுத் தானியங்கள் மற்றும் நறுமணப் பொருட்களின் சுவையை அறிந்து வளர
+              வேண்டும். தங்களுக்குப் பிடித்த உணவுகளைச் சமைக்கத் தங்கள் குழந்தைகளுக்கும்
+              அவர்கள் கற்றுத் தர வேண்டும் என்பதே எங்கள் கனவு.
+            </p>
+          </details>
         </div>
       </div>
     </section>
