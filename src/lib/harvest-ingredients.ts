@@ -48,8 +48,8 @@ function strand(points: Point[], radius: number, color: string, steps = 22) {
 }
 
 // Fine, almost cylindrical grains with a blunt germ end. Keep their silhouette
-// long even as they roll, so the bran reads as red rice instead of a brown oval.
-function rice(red: boolean) {
+// long even as they roll, with a seam and a lighter germ on whole grains.
+function rice(bran: string, germ?: string) {
   const g = new SphereGeometry(1, 22, 18)
   const pos = g.attributes.position
   for (let i = 0; i < pos.count; i++) {
@@ -57,23 +57,24 @@ function rice(red: boolean) {
       y = pos.getY(i),
       z = pos.getZ(i)
     const end = Math.sign(y) * (1 - Math.pow(1 - Math.abs(y), 1.35))
-    const width = (red ? 0.213 : 0.18) * (1 - 0.085 * y)
+    const width = (germ ? 0.213 : 0.18) * (1 - 0.085 * y)
     pos.setXYZ(i, x * width + 0.028 * y * y, end * 0.83, z * width * 0.82)
   }
   g.computeVertexNormals()
+  const germColor = germ ? new Color(germ) : undefined
   return paint(g, (u, v) => {
     const seam = Math.pow(Math.max(0, Math.cos(u * tau * 2 + 0.24 * v)), 14)
     const ridge = 0.05 * Math.sin(u * tau * 7 + 0.45 * v) + 0.035 * Math.sin(u * tau * 11 + 1.2 * v)
-    const grain = new Color(red ? '#db623f' : '#fff7da').multiplyScalar(0.99 - 0.28 * seam + ridge)
-    if (red) grain.lerp(new Color('#ffe0a5'), Math.max(0, (0.19 - v) / 0.19) * 0.95)
+    const grain = new Color(bran).multiplyScalar(0.99 - 0.28 * seam + ridge)
+    if (germColor) grain.lerp(germColor, Math.max(0, (0.19 - v) / 0.19) * 0.95)
     return grain
   })
 }
 
-function noodles() {
-  // Three separate red-rice strands, each with its own curvature and depth.
+function noodles(colors: readonly string[]) {
+  // Three strands, each with its own curvature and depth.
   return assemble(
-    ['#f85139', '#ff8551', '#f44127'].map((color, i) => {
+    colors.map((color, i) => {
       const points: Point[] = []
       for (let j = 0; j <= 14; j++) {
         const t = j / 14
@@ -87,74 +88,6 @@ function noodles() {
       return strand(points, 0.088, color, 45)
     }),
   )
-}
-
-function semiya() {
-  // Thin, broken vermicelli with a small bow, like the fine strands on the pack.
-  return assemble(
-    Array.from({ length: 5 }, (_, i) => {
-      const x = (i - 2) * 0.119
-      const z = 0.083 * Math.sin(i * 4)
-      return strand(
-        [
-          [x * 1.5, -1.45 + 0.24 * Math.sin(i * 8), z],
-          [x - 0.14, 0, z + 0.05],
-          [x * 1.18 + 0.08, 1.48 + 0.18 * Math.cos(i * 3), z - 0.18],
-        ],
-        0.042,
-        i % 2 ? '#ffda77' : '#ffedac',
-        10,
-      )
-    }),
-  )
-}
-
-function milletGrain(r: number, color: string, detail = false) {
-  const g = new SphereGeometry(1, detail ? 14 : 6, detail ? 10 : 4)
-  const pos = g.attributes.position
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i)
-    pos.setXYZ(i, pos.getX(i) * r * (1 + 0.18 * y), y * r * 1.12, pos.getZ(i) * r * 0.86)
-  }
-  g.computeVertexNormals()
-  return paint(g, (_, v) => new Color(color).multiplyScalar(0.68 + 0.38 * v))
-}
-
-function millet() {
-  return assemble([
-    milletGrain(0.29, '#e4c382', true),
-    milletGrain(0.2, '#fff1b8', true).translate(0.49, 0.55, -0.29),
-    milletGrain(0.16, '#d1ab5e', true).translate(-0.6, -0.28, 0.11),
-  ])
-}
-
-function milletEar() {
-  const parts: BufferGeometry[] = [
-    strand(
-      [
-        [-0.42, -2.33, 0],
-        [-0.12, -1, 0],
-        [0, 0.35, 0],
-        [0.2, 2.05, 0],
-      ],
-      0.046,
-      '#d6ba5e',
-      13,
-    ),
-  ]
-  // Spiral rows of closely spaced seeds make up the compact kambu seed head.
-  for (let i = 0; i < 164; i++) {
-    const t = i / 163,
-      a = i * 2.399963
-    const radius = 0.273 * Math.pow(Math.max(0, Math.sin(Math.PI * t)), 0.37) * (1.16 - 0.36 * t)
-    const g = milletGrain(
-      0.118 + 0.017 * Math.sin(9 * i),
-      ['#e6b651', '#ffdc80', '#ca8c2d', '#f6cd66'][i % 4],
-    )
-    g.translate(radius * Math.cos(a) + 0.24 * t * t, -0.92 + t * 3.04, radius * Math.sin(a))
-    parts.push(g)
-  }
-  return assemble(parts)
 }
 
 // A compound moringa sprig with paired, rounded leaflets, a terminal leaf,
@@ -257,21 +190,19 @@ function fusilli() {
 }
 
 const models = {
-  redRice: () => rice(true),
-  noodles,
-  millet,
-  milletEar,
-  semiya,
-  whiteRice: () => rice(false),
+  redRice: () => rice('#db623f', '#ffe0a5'),
+  noodles: () => noodles(['#f85139', '#ff8551', '#f44127']),
+  blackRice: () => rice('#694456', '#d5ab8e'),
+  blackNoodles: () => noodles(['#683d50', '#ac6c76', '#804958']),
+  whiteRice: () => rice('#fff7da'),
   moringa,
   fusilli,
 }
 const sizes: Record<Ingredient, number> = {
   redRice: 0.95,
   noodles: 0.96,
-  millet: 0.88,
-  milletEar: 1.27,
-  semiya: 1.12,
+  blackRice: 0.95,
+  blackNoodles: 0.96,
   whiteRice: 0.87,
   moringa: 1.16,
   fusilli: 1.16,
@@ -310,11 +241,12 @@ export function createIngredients(scene: Scene, count: number) {
       const kind = shapeAt(product, i)
       const mesh = meshes[kind]
       const slot = mesh.count++
-      const large = kind === 'moringa' || kind === 'noodles' || kind === 'milletEar' || kind === 'fusilli'
+      const isNoodles = kind === 'noodles' || kind === 'blackNoodles'
+      const large = kind === 'moringa' || isNoodles || kind === 'fusilli'
       const scale = (large ? Math.min(radius, 18) : radius) * sizes[kind] * weight
       pose.position.set(x, y, z)
       // Keep the long axis in view. Tumbling end-on made rice look round.
-      const face = kind === 'moringa' || kind === 'noodles' || kind === 'semiya'
+      const face = kind === 'moringa' || isNoodles
       pose.rotation.set(Math.sin(spin) * 0.45, face ? Math.sin(spin * 1.4) * 0.51 : spin, angle, 'ZXY')
       pose.scale.setScalar(scale)
       pose.updateMatrix()

@@ -15,11 +15,6 @@ import { featured } from '@/lib/catalogue'
 import { ingredientMix, shapeAt } from '@/lib/ingredient-mix'
 import type { createHarvestScene, Motion } from '@/lib/harvest-scene'
 
-const titles = [
-  ['Poongar', 'Rice Noodles'],
-  ['Kambu', 'Semiya'],
-  ['Thuyamalli', 'Murungai Pasta'],
-]
 const dialAngle = (position: number) => (position - 1) * 102
 const clamp = (x: number, min = 0, max = 1) => Math.min(max, Math.max(min, x))
 const duration = 8200
@@ -103,6 +98,7 @@ export function FeaturedPacks({ landing, browseAll, filmOpen, watchFilm }: Featu
   })
   const render = useRef<() => void>(() => {})
   const item = featured[index]
+  const { name: ingredient, title } = ingredientMix[index]
   const [reading, setReading] = useState(false)
   const suspended = paused || filmOpen
   const canAdvance = !suspended && !reduced && inView && !focused && !dragging && !reading
@@ -416,10 +412,10 @@ export function FeaturedPacks({ landing, browseAll, filmOpen, watchFilm }: Featu
           <div className="harvest-copy" aria-live={canAdvance ? 'off' : 'polite'} aria-atomic="true">
             <div key={item.id} className="harvest-reveal">
               <div className="harvest-meta">
-                0{index + 1} / 03 <span /> {ingredientMix[index].name}
+                0{index + 1} / 03 <span /> {ingredient}
               </div>
               <h1>
-                {titles[index][0]} <em>{titles[index][1]}</em>
+                {title[0]} <em>{title[1]}</em>
               </h1>
               <p lang="ta">{item.tamil}</p>
             </div>

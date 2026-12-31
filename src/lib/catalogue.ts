@@ -67,7 +67,7 @@ const labels: Partial<Record<number, Label>> = {
   52: semiyaLabel('Pearl millet flour', '150 g'),
 }
 
-function pack(id: number, grain: Grain, category: Category, serving: string) {
+function pack<Id extends number>(id: Id, grain: Grain, category: Category, serving: string) {
   const info = grains[grain]
   const name = grain + (id === 15 ? ' Rice ' : ' ') + category
   const tamil = info.ta + ' ' + tamilCategory[category]
@@ -100,14 +100,18 @@ function pack(id: number, grain: Grain, category: Category, serving: string) {
 
 export type Product = ReturnType<typeof pack>
 
+export const featured = [
+  pack(15, 'Poongar', 'Noodles', 'Try a quick toss with curry leaves and crisp vegetables.'),
+  pack(3, 'Karuppu Kavuni', 'Noodles', 'Add colourful peppers, sliced cabbage and a splash of lime.'),
+  pack(60, 'Thuyamalli Murungai', 'Pasta', 'Pair these spirals with tomato, garlic and fresh herbs.'),
+] as const
+
 // The first row doubles as the landing positions for the three featured packs.
 export const products = [
-  pack(15, 'Poongar', 'Noodles', 'Try a quick toss with curry leaves and crisp vegetables.'),
-  pack(52, 'Kambu', 'Semiya', 'Brighten breakfast with mustard seeds and a squeeze of lime.'),
-  pack(60, 'Thuyamalli Murungai', 'Pasta', 'Pair these spirals with tomato, garlic and fresh herbs.'),
+  ...featured,
   pack(1, 'Rathasali', 'Noodles', 'Toss with ribbons of carrot, beans and toasted sesame.'),
   pack(17, 'Kuthiraivali', 'Noodles', 'Finish with spring onions, pepper and a little sesame oil.'),
-  pack(3, 'Karuppu Kavuni', 'Noodles', 'Add colourful peppers, sliced cabbage and a splash of lime.'),
+  pack(52, 'Kambu', 'Semiya', 'Brighten breakfast with mustard seeds and a squeeze of lime.'),
   pack(5, 'Thuyamalli Murungai', 'Noodles', 'Top with garlic, green peas and roasted peanuts.'),
   pack(7, 'Kullakar', 'Noodles', 'Serve with sautéed mushrooms, ginger and black pepper.'),
   pack(27, 'Varagu', 'Noodles', 'Toss with crunchy beans and a fresh coconut garnish.'),
@@ -121,8 +125,6 @@ export const products = [
   pack(48, 'Kuthiraivali', 'Semiya', 'Serve with a mustard seed tempering and coconut chutney.'),
   pack(62, 'Poongar', 'Pasta', 'Spoon over a warm sauce of roasted tomatoes and peppers.'),
 ]
-export const featured = products.slice(0, 3)
-
 export const contact = {
   phone: '+91 90477 89345',
   call: 'tel:+919047789345',

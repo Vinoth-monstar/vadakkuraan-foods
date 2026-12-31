@@ -58,8 +58,8 @@ body:has(.harvest) .site-header :focus-visible {
 .harvest-colours > [data-tone='rose'] {
   background: radial-gradient(ellipse at 50% 46%, #bb5044 0%, #9c3436 39%, #7e1d2d 76%, #681522 100%);
 }
-.harvest-colours > [data-tone='gold'] {
-  background: radial-gradient(ellipse at 50% 43%, #d59749 0%, #ac6329 45%, #87451c 80%, #763917 100%);
+.harvest-colours > [data-tone='plum'] {
+  background: radial-gradient(ellipse at 50% 43%, #97617a 0%, #653c56 42%, #40243b 76%, #2b192b 100%);
 }
 .harvest-colours > [data-tone='sage'] {
   background: radial-gradient(ellipse at 50% 44%, #81964c 0%, #546c39 40%, #314c32 78%, #223e2a 100%);
@@ -97,8 +97,8 @@ body:has(.harvest) .site-header :focus-visible {
   pointer-events: none;
   animation: type-enter 0.96s var(--ease);
 }
-.harvest[data-tone='gold'] .harvest-type {
-  color: #582408;
+.harvest[data-tone='plum'] .harvest-type {
+  color: #210e20;
 }
 .harvest[data-tone='sage'] .harvest-type {
   color: #0e2813;
@@ -205,6 +205,7 @@ body:has(.harvest) .site-header :focus-visible {
   aspect-ratio: 1;
 }
 .harvest-fallback [data-shape='redRice'],
+.harvest-fallback [data-shape='blackRice'],
 .harvest-fallback [data-shape='whiteRice'] {
   width: calc(var(--length) * 0.77);
   aspect-ratio: 4.1;
@@ -214,27 +215,18 @@ body:has(.harvest) .site-header :focus-visible {
 .harvest-fallback [data-shape='whiteRice'] {
   background: linear-gradient(#ffffef, #ffecc5 53%, #ceae72);
 }
-.harvest-fallback [data-shape='noodles'] {
+.harvest-fallback [data-shape='blackRice'] {
+  background:
+    radial-gradient(ellipse at 88% 50%, #d0a08d 0%, transparent 25%),
+    linear-gradient(#a57189, #603b4c 55%, #33202e);
+}
+.harvest-fallback [data-shape='noodles'],
+.harvest-fallback [data-shape='blackNoodles'] {
   width: calc(var(--length) * 1.9);
   background-image: url('/noodle-curl.svg');
 }
-.harvest-fallback [data-shape='milletEar'] {
-  height: calc(var(--length) * 2.55);
-  background-image: url('/millet-ear.svg');
-}
-.harvest-fallback [data-shape='millet'] {
-  width: calc(var(--length) * 0.25);
-  border-radius: 50%;
-  background: radial-gradient(ellipse at 30% 30%, #fff0b9, #b78b44);
-  box-shadow:
-    0.45em -0.12em 0 -0.05em #f8cf83,
-    -0.15em 0.36em 0 -0.035em #e4bd70;
-}
-.harvest-fallback [data-shape='semiya'] {
-  height: calc(var(--length) * 1.45);
-  width: calc(var(--length) * 0.34);
-  border-radius: 25%;
-  background: repeating-linear-gradient(90deg, #ffe4a1 0 1px, transparent 1px 3px);
+.harvest-fallback [data-shape='blackNoodles'] {
+  filter: hue-rotate(-42deg) saturate(0.42) brightness(0.78);
 }
 .harvest-fallback [data-shape='moringa'] {
   width: calc(var(--length) * 1.95);
@@ -334,6 +326,9 @@ body:has(.harvest) .site-header :focus-visible {
   font: 500 clamp(50px, min(5.5vw, 9.2svh), 104px)/0.95 var(--font-display);
   letter-spacing: -0.044em;
   margin: 16px 0 12px;
+}
+.harvest[data-tone='plum'] .harvest-copy h1 {
+  font-size: min(4.7vw, 8.5svh, 86px);
 }
 .harvest-copy h1 em {
   display: block;
@@ -691,7 +686,7 @@ body:has(.harvest) .site-header :focus-visible {
     font-size: 17px;
     margin-bottom: 18px;
   }
-  .harvest[data-tone='sage'] .harvest-copy h1 {
+  .harvest:is([data-tone='sage'], [data-tone='plum']) .harvest-copy h1 {
     font-size: clamp(30px, 8vw, 45px);
   }
   .harvest-meta {
@@ -767,7 +762,7 @@ body:has(.harvest) .site-header :focus-visible {
   .harvest-copy .button-dark {
     min-height: 44px;
   }
-  .harvest[data-tone='sage'] .harvest-copy h1 {
+  .harvest:is([data-tone='sage'], [data-tone='plum']) .harvest-copy h1 {
     font-size: min(7.6vw, 35px);
   }
 }
