@@ -6,7 +6,7 @@
 import type { SeoConfig } from '@/lib/monstarx/seo'
 
 export const seo: SeoConfig = {
-  "siteUrl": "https://vadakkuraan-foods.monstarx.app",
+  "siteUrl": "https://vadakkuraanfoods.com",
   "siteName": "Vadakkuraan Foods",
   "defaultTitle": "Vadakkuraan Foods | Millet & Rice Noodles, Semiya and Pasta",
   "titleTemplate": "%s | Vadakkuraan Foods",
